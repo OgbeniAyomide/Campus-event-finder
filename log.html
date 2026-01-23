@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusLife - Login / Sign Up</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;family=Noto+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1f68f9",
+              "background-light": "#f5f6f8",
+              "background-dark": "#0f1623",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1a2433",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "2xl": "2rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased overflow-hidden">
+<div class="relative flex min-h-screen w-full overflow-hidden">
+<!-- Left Side: Visual Anchor (Hidden on mobile, visible on lg screens) -->
+<div class="hidden lg:flex lg:w-1/2 relative bg-gray-900 overflow-hidden group">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Students studying and talking on a sunny university campus lawn" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBVOE8W_IdhFa5QaP3xwuIzGW0VUgytFyXc7X7qfeK01rQPOdpzIzTZPN7CE5Y_wZAHP7VtEQn4AfKLC4xCvY3AngJPjIVkEFP6qKrL3WO4RQ2rvfFnefLrzWifLdqBQ1qs2wHRpATFiz9msmDC7WKKvP1u0Cfl1L0URjPExIT53fg2WutMQlpZgXMkCmo1hRy9EdR654Ljuyc5rAW0_FFRydtDnJDckz3MOnuqbx6VifL8zV2doF2EuRCsOp9NnaZ0kEjPRzn3A');">
+</div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/90 to-purple-600/40 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60"></div>
+<!-- Content Overlay -->
+<div class="relative z-10 flex flex-col justify-between w-full h-full p-12 text-white">
+<div class="flex items-center gap-2">
+<div class="size-8 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<span class="text-xl font-bold tracking-tight">CampusLife</span>
+</div>
+<div class="max-w-md">
+<h2 class="text-4xl font-bold leading-tight mb-4 tracking-tight">Discover your next campus adventure.</h2>
+<p class="text-lg text-white/80 font-medium">Join over 15,000 students finding the best seminars, parties, and club events every day.</p>
+<div class="mt-8 flex items-center gap-3">
+<div class="flex -space-x-3">
+<img alt="Student portrait" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Portrait of a smiling female student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1WgQxonTgUsdVU4tZbGdOe93lggvPMBfpPFzNS6rsM-GWKFH4N7MmBDyNTOII2KDukA7pdKRMsCGlG2jaNTF1fJGSn0x-vi066lYJYfI45izHOFxrkkByJQi68OFtSPaUEtyujM3NtB4CmY9n6EdTnqIqB7Am4JigrQ2eMKY-zhwsjD_xdWJcaHLprVjvZf5I0e4x81laXlNSsxxs8qEt6SPQe1xNwachyy6tVzMIoMnfHQEUuu5i7FwpZPz0zS_rYxFNJ7sBhw"/>
+<img alt="Student portrait" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Portrait of a male student with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqID-CYe9gwcLaF-jB9gJxMhwVj7fZxhjVyRIJUjYdX5xSORuGUOMWFY8JrcLSK648ho2nHLDSIIxOgY6TnbWXNZgLRGkLvOWq0rcyOBlz6zo_KSpLNFPCqVjWpnIsdb7FKvXoayV-Hb4xemO7W66SQjpcN295kyQ4MbtGvDSQbjxttTGoVb69uFiE30MpfVdrwO1ytBKW5BqSel5LL-4vBnIzS1xDrD_ffKDqXRjrG2NggD_xZQ-ce4B-tsSd3Vh8CAytwyghKA"/>
+<img alt="Student portrait" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Portrait of a smiling student with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD-vmDOpg065AomdYkNeDxQbZcOrNiA3fwFDoypHknc5Ou45BARxSNMcsTCpMNWiTNzhrntE0qN8VrfDNTsyJPao1aOC6WO-L-AdIYzfYS-SMVk3jVK5SymRFPdAramYmOod3mrcfq-xtWmso4Mhwp-yi_RHV3L42TqjADaMBWlf9WVP7Up-NvC8BGzm3Hi7OMUxWxXTI0-kWRI7PSbsCpISXxkh4viLx9iWf6kolp1GgXsD0JZE4DuRMwuaoDnhCaJ6-ugHqjnA"/>
+</div>
+<div class="text-sm font-medium">
+<span class="text-white block">Join the community</span>
+<span class="text-white/60 text-xs">Rated 4.9/5 by students</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Functional Area -->
+<div class="w-full lg:w-1/2 flex flex-col h-full bg-surface-light dark:bg-surface-dark relative overflow-y-auto">
+<!-- Mobile Header -->
+<div class="lg:hidden flex items-center justify-between p-6 pb-0">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[24px]">school</span>
+<span class="text-lg font-bold text-gray-900 dark:text-white">CampusLife</span>
+</div>
+<a class="text-sm font-medium text-gray-500 hover:text-primary transition-colors" href="#">Help</a>
+</div>
+<!-- Main Form Container -->
+<div class="flex flex-1 flex-col justify-center items-center px-6 py-8 sm:px-12 lg:px-24">
+<div class="w-full max-w-[440px] flex flex-col gap-6">
+<!-- Tabs -->
+<div class="w-full bg-gray-100 dark:bg-gray-800 p-1 rounded-xl flex mb-2">
+<button class="flex-1 py-2.5 text-sm font-bold rounded-lg bg-white dark:bg-surface-dark text-primary shadow-sm transition-all text-center">
+                            Log In
+                        </button>
+<button class="flex-1 py-2.5 text-sm font-bold rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-all text-center">
+                            Sign Up
+                        </button>
+</div>
+<!-- Header -->
+<div class="text-left">
+<h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">Welcome Back</h1>
+<p class="text-gray-500 dark:text-gray-400">Enter your details to access your dashboard.</p>
+</div>
+<!-- Social Login -->
+<div class="flex flex-col gap-3">
+<button class="flex items-center justify-center gap-3 w-full h-12 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-semibold text-sm text-gray-700 dark:text-gray-200 bg-white dark:bg-transparent">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">account_balance</span>
+                            Sign in with School ID
+                        </button>
+<button class="flex items-center justify-center gap-3 w-full h-12 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-semibold text-sm text-gray-700 dark:text-gray-200 bg-white dark:bg-transparent">
+<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                            Continue with Google
+                        </button>
+</div>
+<!-- Divider -->
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+<span class="flex-shrink-0 mx-4 text-gray-400 dark:text-gray-500 text-xs font-semibold uppercase tracking-wider">Or</span>
+<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+</div>
+<!-- Form Fields -->
+<form class="flex flex-col gap-5">
+<div class="space-y-1">
+<label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">School Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400" style="font-size: 20px;">mail</span>
+</div>
+<input class="block w-full h-12 pl-10 pr-3 rounded-xl border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:border-primary focus:ring-primary focus:ring-2 transition-all text-sm sm:text-base" placeholder="student@university.edu" required="" type="email"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400" style="font-size: 20px;">lock</span>
+</div>
+<input class="block w-full h-12 pl-10 pr-3 rounded-xl border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:border-primary focus:ring-primary focus:ring-2 transition-all text-sm sm:text-base" placeholder="••••••••" required="" type="password"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
+<span class="material-symbols-outlined text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" style="font-size: 20px;">visibility_off</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary bg-gray-50 dark:bg-gray-800 dark:border-gray-700" type="checkbox"/>
+<span class="text-sm font-medium text-gray-600 dark:text-gray-400">Remember me</span>
+</label>
+<a class="text-sm font-bold text-primary hover:text-blue-600 transition-colors" href="#">Forgot Password?</a>
+</div>
+<button class="mt-2 flex items-center justify-center w-full h-12 bg-primary hover:bg-blue-700 text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-lg shadow-primary/30" type="button">
+                            Sign In
+                        </button>
+</form>
+<p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-4">
+                        Don't have an account? 
+                        <a class="font-bold text-primary hover:underline" href="#">Create Account</a>
+</p>
+</div>
+</div>
+<!-- Simple Footer Links -->
+<div class="py-6 flex justify-center gap-6 text-xs text-gray-400 dark:text-gray-600">
+<a class="hover:text-gray-600 dark:hover:text-gray-400" href="#">Privacy Policy</a>
+<a class="hover:text-gray-600 dark:hover:text-gray-400" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</body></html>
