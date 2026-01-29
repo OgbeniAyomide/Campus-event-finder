@@ -1,0 +1,530 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Details - CampusEvents</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1f68f9",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2233",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121c] dark:text-white font-display min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
+     <header class="sticky flex w-full items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-background-light backdrop-blur-md px-8 py-3 lg:px-10">
+           
+     <div  class="flex items-center gap-8">  <!--name-->
+               <a href="index.html" class="flex items-center gap-2 text-slate-800 dark:text-white">  <!--name link-->
+               <div class="flex items-center bg-blue-700 text-white rounded-full h-12 w-12 justify-center text-2xl"> 
+                 <i class="fas fa-graduation-cap "></i>
+               </div>
+                <p class="font-bold text-2xl">Campus Events</p>
+            </a>
+     </div>
+
+     <div>   <!--search-->
+        <div class="hidden lg:block">
+    <label class="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2.5 transition-colors focus-within:ring-2 focus-within:ring-primary/50">
+        <div class="text-gray-700 text-sm">
+            <i class="fas fa-search"></i>
+        </div>
+        <input type="text" class="w-64 border-none bg-transparent p-0 text-sm font-medium text-slate-800 placeholder-slate-500 focus:ring-0 dark:text-white dark:placeholder-slate-400 " placeholder="Search events, clubs....">
+    </label>
+        </div>
+     </div>
+
+     <div>   <!--nav links-->
+        <nav class="md:flex items-center justify-center space-x-6 hidden ">
+            <a href="index.html" class="text-blue-500 text-sm">Home</a>
+            <a href="#" class="text-gray-800 text-sm hover:text-blue-500">My events</a>
+            <a href="#" class="text-gray-800 text-sm hover:text-blue-500">Saved</a>
+            <a href="#" class="text-gray-800 text-sm hover:text-blue-500">Map</a>
+        </nav>
+
+     </div>
+
+     <div class="flex items-center justify-center space-x-4">  <!--Action buttons-->
+        <button class="flex items-center justify-center text-sm text-gray-500 rounded-full h-6 w-6 bg-transparent hover:bg-gray-300 relative">
+            <i class="fas fa-bell"></i>
+        </button>
+
+         <a href="login.html">
+            <button class="flex items-center justify-center text-sm text-gray-500 rounded-full h-6 w-6 bg-transparent hover:bg-gray-300 relative">
+            <i class="fas fa-user"></i>
+         </button> 
+         </a>
+   <button
+  id="hamburgerBtn"
+  class="relative z-50 flex md:hidden size-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700"
+  aria-expanded="false"
+>
+  <i id="hamburgerIcon" class="fa-solid fa-bars text-lg transition-transform duration-300"></i>
+</button>
+
+
+     </div>
+        </header>
+         <!-- Mobile Menu -->
+  <nav
+    id="mobileMenu"
+    class="mt-6 hidden rounded-lg bg-white p-4 shadow md:hidden"
+  >
+    <ul class="flex flex-col space-y-4 text-sm font-semibold ">
+      <li class="hover:text-xl hover:text-primary"><a href="index.html" class="block">Home</a></li>
+      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">About</a></li>
+      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">Services</a></li>
+      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">Contact</a></li>
+    </ul>
+  </nav>
+
+    <main class="layout-container h-full flex grow flex-col py-8 px-4 md:px-10 lg:px-40">
+        <div class="layout-content-container mx-auto flex-1 w-full max-w-[1200px]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    <div class="flex items-center gap-2 text-sm text-[#47649e] dark:text-slate-400">
+                        <a href="index.html#events" class="hover:underline">Events</a>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="index.html#academic" class="hover:underline" id="breadcrumb-category"></a>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="#" class="hover:underline" id="breadcrumb-title"></a>
+                    </div>
+                    <div class="w-full relative group overflow-hidden rounded-2xl aspect-video sm:aspect-[2/1] bg-gray-200 ">
+                        <div class="absolute inset-0 bg-center bg0cover transition-transform duration-700 group-hover:scale-105" id="event-banner" aria-label="" role="img"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <div class="flex flex-wrap items-start justify-between gap-4">
+                            <div>
+                                <h1 class="text-3xl md:text-4xl mb-2 font-black" id="event-title"></h1>
+                                <p class="text-[#47649e] darl:text-slate-400 text-base md:text-lg font-normal" id="event-host"></p>
+                            </div>
+                            <div class="flex gap-4">
+                                <button class="sixe-10 rounded-full bg-[#f0f4f9] flex items-center justify-center text-[#47649e] hover:text-primary transition-colors text-2xl"><i class="fa-solid fa-share-nodes"></i></button>
+                                    <button class="sixe-10 rounded-full bg-[#f0f4f9] flex items-center justify-center text-[#47649e] hover:text-primary transition-colors text-2xl"><i class="fa-regular fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2" id="event-tags">
+                            <span class="px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-sm font-semibold"></span>
+                            <span class="px-3 py-1.5 rounded-lg bg-orange-100 text-orange-600 text-sm font-semibold"></span>
+                            <span class="py-1.5 px-3 rounded-lg bg-green-200 text-green-700 text-sm font-semibold"></span>
+                        </div>
+                    </div>
+                    <div class="h-px w-full bg-[#e6ebf4]"></div>
+                    <div class="flex flex-col gap-4">
+                        <h3 class="text-xl font-bold">About this event</h3>
+                        <div class="text-[#47649e] dark:text-slate-300 text-base leading-relaxed space-y-4" id="event-description">
+                            <p></p>
+                            <p></p>
+
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!--organizer-->
+                    <div class="lex flex-col gap-4 mt-4">
+                        <h3 class="text-xl font-semibold">Organizer</h3>
+                        <div class="flex items-center justify-between p-4 border border-[#e6ebf4] bg-card-light shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="size-12 rounded-full bg-cover bg-center ring-2 ring-primary/20" id="organizer-logo" aria-label="" role="img"></div>
+                                <div>
+                                    <p class="font-bold text-lg" id="organizer-name"></p>
+                                    <p class="text-sm text-[#47649e]" id="organizer-followers"></p>
+                                </div>
+                            </div>
+                            <button class="px-4 py-2 rounded-lg border border-[#e6ebf4] font-semibold text-sm hover:bg-[#f8f9fc] transition-colors">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                <!--right column-->
+                <div class="lg:col-span-4">
+                    <div class="sticky top-24 flex flex-col gap-6">
+                        <!--action card-->
+                        <div class="flex flex-col gap-6 p-6 rounded-2xl bg-card-light border border-[#e6ebf4] shadow-lg shadow-slate-200/50">
+                            <!--date and time-->
+                            <div class="flex items-start gap-4">
+                                <div class="flex items-center justify-center rounded-lg bg-[#f0f4f9] text-primary shrink-0 size-12">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </div>
+                                <!--text-->
+                                <div>
+                                    <p class="font-bold text-lg" id="event-date"></p>
+                                    <p class="text-[#47649e]" id="event-time"></p>
+                                    <a href="#" class="text-primary text-xs font-semibold mt-1 inline-block hover:underline">Add to Calender</a>
+                                </div>
+                            </div>
+                            <!--location row-->
+                            <div class="flex items-start gap-4">
+                                <div class=" flex items-center justify-center rounded-lg bg-[#f0f4f9]
+                                shrink-0 size-12 text-primary">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <!--text-->
+                            <div>
+                                <p class="text-lg font-bold" id="event-location"></p>
+                                <p class=" font-[#47649e]" id="event-venue"></p>
+                                <a href="#" class="text-primary text-xs font-semibold mt-1 inline-block hover:underline">Get Directions</a>
+                            </div>
+                            </div>
+                            <!--Attenedes avatar-->
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="flex space-x-3" id="attendee-avatars">
+                                  <img alt="" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeFgj2Cs66gxNMLTEiIK6IqpqqLI78eUNWYFS9cmKdTSoK3jEywTGe3vD-wHBX8kGP4M9X9QPId5g0RzB5-V5upRdeY-LhBX_XNm1-z3euvr59DxoV4Tgau3BFvaLd8rXq756qu1LjY6aJ0-6_G8E6DdJfjG7wjjInxtAHsVUTyXc1yDaZGN1T9BQS__NxQiajjaiySKRHFPvYqyC7NiVGVgdjXreTgBnJsOjqahQoa3xrTw-fNGZF7YB61cHglrf6UJuW7czG1Q"/>
+<img alt="" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRI064FYXoMY_WFW8EAffodV4kAeqXDUzQzwiCpKhgYi4ghFdLXdVKexwypWZ_RPJEnFkdMzcorHPq3BVkb1wQtquq0AmnQ_vlqPq7cLs8rGjpOxpJdghbBGJtxxHqW8E9fJZ842pONDNvTlpv335IaF6RrqC7CYSknsMQ0_FlQnPiI8nwsL3AZwUSjXTA6aSFkU2rNUyM-zKZDOlXU82zaDvwfQ7AzzrCJuYhzVhbfOy79i_V_DDPjwtcEvPtSIbHZN2wnlWMVg"/>
+<img alt="" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaK9XJJvf9YJV4h-rRtkVa94kB5KyS3rl_bEk44o2EC7O-GxcVOgXzTLEPIpBmwREGNJaYYllVjFN3k84U5oSP-l5zMkcxTOUx1yGbg-XYxCrswIE8zzpPc80MX3gWaddmXyBIjlDz6SBMIF4zTsX5qlUKl1dQW3RRPzatY9KG34LZ32XT4BtASr_Y3__gtXZanKb6A4nS_6_Wu3Z4odQV24l_rCKDIhlkXWo75fJvEV_Wu_PymPtpv8OKvUfEOLHpeNP-PwDFVw"/>  
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-[10px] font-bold text-gray-600 dark:text-gray-300" id="attendee-count-badge"></div>
+                                </div>
+                                <span class="text-sm font-medium text-{#47649e}" id="attendee-count"></span>
+                            </div>
+                            <!--RSVP-->
+                            <div class="flex flex-col mt-2 gap-3">
+                                <button class="w-full rounded-xl h-12 bg-primary text-white hover:bg-blue-700 font-bold shadow-md shadw-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-2">RSVP Now</button>
+                                <button class="w-full h-12 rounded-xl bg-transparent border border-[#e6ebf4] font-semibold hover:bg:[#f8f9fc] transition-all flex items-center justify-center gap-2">
+                                    <span><i class="fa-regular fa-star"></i></span> Interested
+                                </button>
+                            </div>
+                            <div class="h-px w-full bg-[#e6ebf4]"></div>
+                            <!--reminder toggle-->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                   <span> <i class="fa-regular fa-bell"></i></span>
+                                   <span class="text-sm font-medium">Remind me 1h before</span>
+                                </div>
+                                <label for="" class="relative inline-flex items-center cursor-pointer">
+                                    <input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                        <!--social icons-->
+                        <div class="p-6 rounded-2xl bg-card-light border border-[#e6ebf4] flex flex-col gap-4">
+                            <p class="font-bold text-sm text-[#47649e] uppercase">share with friends</p>
+                            <div class="flex items-center gap-4">
+                                <button aria-label="copy link" class="size-10 rounded-full bg-[#e6ebf4] flex items-center justify-center hover:bg-primary hover:text-white transition-all group"><i class="fa-solid fa-link"></i></button>
+                                <button aria-label="share on X " class="size-10 rounded-full bg-[#e6ebf4] flex items-center justify-center hover:bg-primary hover:text-white transition-all group"><i class="fa-brands fa-x-twitter"></i></button>
+                                <button aria-label="share on X " class="size-10 rounded-full bg-[#e6ebf4] flex items-center justify-center hover:bg-primary hover:text-white transition-all group"><i class="fa-brands fa-instagram"></i></button>
+                                <button aria-label="share on X " class="size-10 rounded-full bg-[#e6ebf4] flex items-center justify-center hover:bg-primary hover:text-white transition-all group"><i class="fa-regular fa-envelope"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const spans = hamburgerBtn.querySelectorAll("span");
+
+    hamburgerBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("hidden");
+
+      hamburgerBtn.setAttribute("aria-expanded", !isOpen);
+
+      // Animate to X
+      spans[0].classList.toggle("rotate-45");
+      spans[0].classList.toggle("translate-y-3");
+
+      spans[1].classList.toggle("opacity-0");
+
+      spans[2].classList.toggle("-rotate-45");
+      spans[2].classList.toggle("-translate-y-3");
+    });
+
+    // Dynamic Content Population
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Extract event data from URL
+        const eventData = {
+            title: urlParams.get('title') || 'Event Title',
+            date: urlParams.get('date') || 'Date TBD',
+            time: urlParams.get('time') || 'Time TBD',
+            location: urlParams.get('location') || 'Location TBD',
+            venue: urlParams.get('venue') || '',
+            category: urlParams.get('category') || 'Event',
+            image: urlParams.get('image') || '',
+            host: urlParams.get('host') || 'Event Organizer',
+            about: urlParams.get('about') || 'Event description coming soon.'
+        };
+
+        // Populate banner image
+        const banner = document.getElementById('event-banner');
+        if (eventData.image) {
+            banner.style.backgroundImage = `url('${eventData.image}')`;
+        }
+
+        // Populate breadcrumbs
+        document.getElementById('breadcrumb-category').textContent = eventData.category;
+        document.getElementById('breadcrumb-title').textContent = eventData.title;
+
+        // Populate event title and host
+        document.getElementById('event-title').textContent = eventData.title;
+        document.getElementById('event-host').textContent = eventData.host;
+
+        // Populate tags (using category for now)
+        const tagsContainer = document.getElementById('event-tags');
+        tagsContainer.innerHTML = `<span class="px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-sm font-semibold">#${eventData.category}</span>`;
+
+        // Populate description
+        document.getElementById('event-description').innerHTML = `<p>${eventData.about}</p>`;
+
+        // Populate date, time, and location
+        document.getElementById('event-date').textContent = eventData.date;
+        document.getElementById('event-time').textContent = eventData.time;
+        document.getElementById('event-location').textContent = eventData.location;
+        document.getElementById('event-venue').textContent = eventData.venue;
+
+        // Populate organizer (using host for now)
+        document.getElementById('organizer-name').textContent = eventData.host;
+        document.getElementById('organizer-followers').textContent = '253 followers';
+
+        // Set organizer logo
+        const organizerLogo = document.getElementById('organizer-logo');
+        organizerLogo.style.backgroundImage = "url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0R8HUoih3_D4pQxxSSS6QxRMJ7-7LQZtj3idEzvcT1vl6tZdYvNa0dwspbJ37_fYH3X03YswOfcklJqF2s5GakK6gW8cUo0VR1umBw-RhO6oHZWVXEIS6XCkNGib7Tx0r6DhB9_UduFGWJ5eZQtTyXyui4BZ2iDhJNt5Pu1gFqheXe3FAiXkx0XGvPbVgIMiuZG7PDQ5yLPmS6rUBv0eOT3ZgPEMolQ14TO8qjMLxarjPqn6m0hD_Du7_GpLmr7t5_zGLgcHCow')";
+
+        // Populate attendee count (default values for demo)
+        document.getElementById('attendee-count').textContent = '142 attending';
+        document.getElementById('attendee-count-badge').textContent = '+139';
+    });
+    </script>
+</body>
+</html>
+=======
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusLife - Login / Sign Up</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&amp;family=Noto+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1f68f9",
+              "background-light": "#f5f6f8",
+              "background-dark": "#0f1623",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1a2433",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "1rem",
+              "xl": "1.5rem",
+              "2xl": "2rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased overflow-hidden">
+<div class="relative flex min-h-screen w-full overflow-hidden">
+<!-- Left Side: Visual Anchor (Hidden on mobile, visible on lg screens) -->
+<div class="hidden lg:flex lg:w-1/2 relative bg-gray-900 overflow-hidden group">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Students studying and talking on a sunny university campus lawn" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBVOE8W_IdhFa5QaP3xwuIzGW0VUgytFyXc7X7qfeK01rQPOdpzIzTZPN7CE5Y_wZAHP7VtEQn4AfKLC4xCvY3AngJPjIVkEFP6qKrL3WO4RQ2rvfFnefLrzWifLdqBQ1qs2wHRpATFiz9msmDC7WKKvP1u0Cfl1L0URjPExIT53fg2WutMQlpZgXMkCmo1hRy9EdR654Ljuyc5rAW0_FFRydtDnJDckz3MOnuqbx6VifL8zV2doF2EuRCsOp9NnaZ0kEjPRzn3A');">
+</div>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/90 to-purple-600/40 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60"></div>
+<!-- Content Overlay -->
+<div class="relative z-10 flex flex-col justify-between w-full h-full p-12 text-white">
+<div class="flex items-center gap-2">
+<div class="size-8 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<span class="text-xl font-bold tracking-tight">CampusLife</span>
+</div>
+<div class="max-w-md">
+<h2 class="text-4xl font-bold leading-tight mb-4 tracking-tight">Discover your next campus adventure.</h2>
+<p class="text-lg text-white/80 font-medium">Join over 15,000 students finding the best seminars, parties, and club events every day.</p>
+<div class="mt-8 flex items-center gap-3">
+<div class="flex -space-x-3">
+<img alt="Student portrait" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Portrait of a smiling female student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1WgQxonTgUsdVU4tZbGdOe93lggvPMBfpPFzNS6rsM-GWKFH4N7MmBDyNTOII2KDukA7pdKRMsCGlG2jaNTF1fJGSn0x-vi066lYJYfI45izHOFxrkkByJQi68OFtSPaUEtyujM3NtB4CmY9n6EdTnqIqB7Am4JigrQ2eMKY-zhwsjD_xdWJcaHLprVjvZf5I0e4x81laXlNSsxxs8qEt6SPQe1xNwachyy6tVzMIoMnfHQEUuu5i7FwpZPz0zS_rYxFNJ7sBhw"/>
+<img alt="Student portrait" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Portrait of a male student with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqID-CYe9gwcLaF-jB9gJxMhwVj7fZxhjVyRIJUjYdX5xSORuGUOMWFY8JrcLSK648ho2nHLDSIIxOgY6TnbWXNZgLRGkLvOWq0rcyOBlz6zo_KSpLNFPCqVjWpnIsdb7FKvXoayV-Hb4xemO7W66SQjpcN295kyQ4MbtGvDSQbjxttTGoVb69uFiE30MpfVdrwO1ytBKW5BqSel5LL-4vBnIzS1xDrD_ffKDqXRjrG2NggD_xZQ-ce4B-tsSd3Vh8CAytwyghKA"/>
+<img alt="Student portrait" class="w-10 h-10 rounded-full border-2 border-primary object-cover" data-alt="Portrait of a smiling student with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD-vmDOpg065AomdYkNeDxQbZcOrNiA3fwFDoypHknc5Ou45BARxSNMcsTCpMNWiTNzhrntE0qN8VrfDNTsyJPao1aOC6WO-L-AdIYzfYS-SMVk3jVK5SymRFPdAramYmOod3mrcfq-xtWmso4Mhwp-yi_RHV3L42TqjADaMBWlf9WVP7Up-NvC8BGzm3Hi7OMUxWxXTI0-kWRI7PSbsCpISXxkh4viLx9iWf6kolp1GgXsD0JZE4DuRMwuaoDnhCaJ6-ugHqjnA"/>
+</div>
+<div class="text-sm font-medium">
+<span class="text-white block">Join the community</span>
+<span class="text-white/60 text-xs">Rated 4.9/5 by students</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Functional Area -->
+<div class="w-full lg:w-1/2 flex flex-col h-full bg-surface-light dark:bg-surface-dark relative overflow-y-auto">
+<!-- Mobile Header -->
+<div class="lg:hidden flex items-center justify-between p-6 pb-0">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[24px]">school</span>
+<span class="text-lg font-bold text-gray-900 dark:text-white">CampusLife</span>
+</div>
+<a class="text-sm font-medium text-gray-500 hover:text-primary transition-colors" href="#">Help</a>
+</div>
+<!-- Main Form Container -->
+<div class="flex flex-1 flex-col justify-center items-center px-6 py-8 sm:px-12 lg:px-24">
+<div class="w-full max-w-[440px] flex flex-col gap-6">
+<!-- Tabs -->
+<div class="w-full bg-gray-100 dark:bg-gray-800 p-1 rounded-xl flex mb-2">
+<button class="flex-1 py-2.5 text-sm font-bold rounded-lg bg-white dark:bg-surface-dark text-primary shadow-sm transition-all text-center">
+                            Log In
+                        </button>
+<button class="flex-1 py-2.5 text-sm font-bold rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-all text-center">
+                            Sign Up
+                        </button>
+</div>
+<!-- Header -->
+<div class="text-left">
+<h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">Welcome Back</h1>
+<p class="text-gray-500 dark:text-gray-400">Enter your details to access your dashboard.</p>
+</div>
+<!-- Social Login -->
+<div class="flex flex-col gap-3">
+<button class="flex items-center justify-center gap-3 w-full h-12 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-semibold text-sm text-gray-700 dark:text-gray-200 bg-white dark:bg-transparent">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">account_balance</span>
+                            Sign in with School ID
+                        </button>
+<button class="flex items-center justify-center gap-3 w-full h-12 rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-semibold text-sm text-gray-700 dark:text-gray-200 bg-white dark:bg-transparent">
+<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                            Continue with Google
+                        </button>
+</div>
+<!-- Divider -->
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+<span class="flex-shrink-0 mx-4 text-gray-400 dark:text-gray-500 text-xs font-semibold uppercase tracking-wider">Or</span>
+<div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+</div>
+<!-- Form Fields -->
+<form class="flex flex-col gap-5">
+<div class="space-y-1">
+<label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">School Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400" style="font-size: 20px;">mail</span>
+</div>
+<input class="block w-full h-12 pl-10 pr-3 rounded-xl border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:border-primary focus:ring-primary focus:ring-2 transition-all text-sm sm:text-base" placeholder="student@university.edu" required="" type="email"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Password</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400" style="font-size: 20px;">lock</span>
+</div>
+<input class="block w-full h-12 pl-10 pr-3 rounded-xl border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:border-primary focus:ring-primary focus:ring-2 transition-all text-sm sm:text-base" placeholder="••••••••" required="" type="password"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
+<span class="material-symbols-outlined text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" style="font-size: 20px;">visibility_off</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary bg-gray-50 dark:bg-gray-800 dark:border-gray-700" type="checkbox"/>
+<span class="text-sm font-medium text-gray-600 dark:text-gray-400">Remember me</span>
+</label>
+<a class="text-sm font-bold text-primary hover:text-blue-600 transition-colors" href="#">Forgot Password?</a>
+</div>
+<button class="mt-2 flex items-center justify-center w-full h-12 bg-primary hover:bg-blue-700 text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-lg shadow-primary/30" type="button">
+                            Sign In
+                        </button>
+</form>
+<p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-4">
+                        Don't have an account? 
+                        <a class="font-bold text-primary hover:underline" href="#">Create Account</a>
+</p>
+</div>
+</div>
+<!-- Simple Footer Links -->
+<div class="py-6 flex justify-center gap-6 text-xs text-gray-400 dark:text-gray-600">
+<a class="hover:text-gray-600 dark:hover:text-gray-400" href="#">Privacy Policy</a>
+<a class="hover:text-gray-600 dark:hover:text-gray-400" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</body></html>
+>>>>>>> 9ee020c1ea02c2bb39b1a08a1964c863f1f306a1

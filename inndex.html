@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Events - Event Finder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1f68f9",
+                        "background-light": "#f8f9fc",
+                        "background-dark": "#0f1623",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Navbar -->
+<header class="sticky top-0 z-50 flex w-full items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-6 py-3 lg:px-10">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-3 text-slate-900 dark:text-white group" href="#">
+<div class="flex size-10 items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-primary/30 transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">Campus Events</h2>
+</a>
+<!-- Desktop Search -->
+<div class="hidden lg:block">
+<label class="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2.5 transition-colors focus-within:ring-2 focus-within:ring-primary/50">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">search</span>
+<input class="w-64 border-none bg-transparent p-0 text-sm font-medium text-slate-900 placeholder-slate-500 focus:ring-0 dark:text-white dark:placeholder-slate-400" placeholder="Search events, clubs..." type="text"/>
+</label>
+</div>
+</div>
+<div class="flex items-center gap-4 lg:gap-8">
+<!-- Nav Links -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-semibold text-primary" href="#">Home</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">My Events</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Saved</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" href="#">Map</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 size-2 rounded-full bg-red-500 border-2 border-slate-100 dark:border-slate-800"></span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+<!-- Mobile Menu Toggle -->
+<button class="flex md:hidden size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 py-8 md:px-8 lg:px-40">
+<div class="mx-auto max-w-[1200px] space-y-8">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-2xl bg-slate-900 shadow-xl">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Crowd of students dancing at a concert with purple and blue lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuARD2kK0Nn0x_i6pFjLp-2h7BJ5jOvWjsE51khgYe073toh3j4upEpntVu8C-zzLeGjr603l9kZCiYvSHmBu6f-kRpm3rkoSHUyT3VEeXJCbfuToeyf2LHE5uQyL-o8AOUJAzz_cArrh1nmkxPZ625FEbBPgEOh37OiUCu13akrH0_JEfwbFM3dlE5YCIrr1XABXZf0KbnFLiCcKDMVsDlf_Jc15D3beTHH5Yqh0QK6BXX_wKbVQLTfdyXMHpbaRxK9drqv0SNH9g');"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+
+<div class="relative flex min-h-[400px] flex-col justify-end p-8 md:p-12 lg:items-start lg:w-2/3">
+<span class="mb-4 inline-flex items-center rounded-lg bg-primary/90 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-sm">
+                            Featured Event
+                        </span>
+<h1 class="mb-2 text-4xl font-extrabold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
+                            Homecoming Dance 2024
+                        </h1>
+<p class="mb-8 max-w-xl text-lg font-medium text-slate-200">
+                            Don't miss the biggest event of the year! Live DJ, photo booths, and food trucks. Join us this Saturday at the Student Union.
+                        </p>
+<div class="flex flex-wrap gap-4">
+<button class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-8 text-base font-bold text-white shadow-lg shadow-primary/25 transition-all hover:bg-blue-600 hover:-translate-y-0.5 hover:shadow-xl">
+<span>Get Tickets</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white/10 px-6 text-base font-bold text-white backdrop-blur-md transition-all hover:bg-white/20 hover:-translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">info</span>
+<span>More Info</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Filters & Controls -->
+<section class="space-y-6">
+<div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+<h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Upcoming Events</h2>
+<!-- View Toggles & Sort -->
+<div class="flex items-center gap-3">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Sort by:</span>
+<select class="rounded-lg border-none bg-slate-100 dark:bg-slate-800 py-2 pl-3 pr-8 text-sm font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-primary/50">
+<option>Popularity</option>
+<option>Newest</option>
+<option>Date</option>
+</select>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<div class="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+<button class="flex size-8 items-center justify-center rounded-md bg-white dark:bg-slate-700 text-primary shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<button class="flex size-8 items-center justify-center rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Filter Toolbar -->
+<div class="flex flex-col gap-4 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 p-4 shadow-sm lg:flex-row lg:items-center">
+<div class="flex flex-1 gap-4 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+<!-- Search Input -->
+<div class="relative min-w-[200px] flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="h-10 w-full rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 pl-10 text-sm focus:border-primary focus:ring-primary dark:text-white" placeholder="Search keywords..." type="text"/>
+</div>
+<!-- Date Input -->
+<div class="relative min-w-[160px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">calendar_today</span>
+<input class="h-10 w-full rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 pl-10 text-sm focus:border-primary focus:ring-primary dark:text-white" placeholder="Select Date" type="text"/>
+</div>
+</div>
+<div class="h-px w-full bg-slate-200 dark:bg-slate-700 lg:h-8 lg:w-px"></div>
+<!-- Category Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+<button class="whitespace-nowrap rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-transform hover:scale-105">
+                                All Events
+                            </button>
+<button class="whitespace-nowrap rounded-xl bg-slate-100 dark:bg-slate-700 px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+                                Academic
+                            </button>
+<button class="whitespace-nowrap rounded-xl bg-slate-100 dark:bg-slate-700 px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+                                Social
+                            </button>
+<button class="whitespace-nowrap rounded-xl bg-slate-100 dark:bg-slate-700 px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+                                Sports
+                            </button>
+<button class="whitespace-nowrap rounded-xl bg-slate-100 dark:bg-slate-700 px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+                                Arts
+                            </button>
+</div>
+</div>
+</section>
+<!-- Event Grid -->
+<section class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+<!-- Card 1 -->
+<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Abstract colorful light waves background representing technology" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDf7d0KWY1ZAnkjrFF1dPKvEEGbDrPtzLiGDdHrcZlq2_NHj-tQIoLCboHQuVNhcntYDJKafKQIsJwjgiRdn-o8gKUAZk5VAh7CrP4pXEeG6tKgi5YGXB4LVy9o392T_SGVRvwzo5FjmRyL7AH1SbJug3gY1q2bx0d1TjreYvRmXgAPckG82geWSqHQwmnKpokSfnfFi_lOb_SlT87IiVy62azHQZrWkpMf6bH9o6Q5ixcBiDGLhw0e9VlRpyi2-pRIKOGnqYiZ0g');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute right-3 top-3 rounded-full bg-white/20 p-2 backdrop-blur-md transition-colors hover:bg-white/40 cursor-pointer">
+<span class="material-symbols-outlined text-white text-[20px]">favorite</span>
+</div>
+<span class="absolute left-3 top-3 rounded-lg bg-orange-500 px-2 py-1 text-xs font-bold uppercase text-white shadow-sm">Popular</span>
+<div class="absolute bottom-3 left-3">
+<span class="rounded-md bg-white/90 dark:bg-slate-900/90 px-2 py-1 text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+                                    OCT 24
+                                </span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>2:00 PM - 4:00 PM</span>
+</div>
+<h3 class="mb-2 text-lg font-bold leading-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                Intro to AI Seminar
+                            </h3>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="truncate">Lecture Hall B, Science Wing</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4">
+<div class="flex -space-x-2">
+<img alt="Attendee 1" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWVxsA_jeKxWGDbHAlUaUXpUsAOCjPAznj7tluNWW_aUexMNMPltikV8rXtPvx8dlaoFQ-_QmET4N_RA9wl4UYYFEQUtzSqXnIhM8mZpFtpKI0gl8ILLeoJEIvFsT-CdywKNqAB6_NPekhhzKNBqZkKvnKYooLstowOgBdT3ET3aX7zouj6JgFbu6s4I5Bna5NwGAO2S3GMh1IjEfSqBOna0rK09-HyvbwkB9zhy4Kg5aguVWZV-On3bgTl_14jnlppV4SvMying"/>
+<img alt="Attendee 2" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaULVUW9HIUG5Fcq4Rh9U0ceih2b3XAC0GPkfQBfOcU1PYSt36a4NN5yyZ_LUEMYJuS6a_RZwkVa7UbQdvLQfCQ1Cj4Qdff5WeoHrixmyG2P4JFhdUJAGQXe52zdKTAZ0gvDKzJoThfxHURaGBx68qdaSp39zWoCM529g8VwpcSjF5W3WF8z8rfqlTV8fIpRHnpp2Z164wkdTL2RrpkXWtj3IOrmj5YzSzNKrhY57t0J0L1Rrik5_o26t0ziWRMOIyZHM0axH7-Q"/>
+<img alt="Attendee 3" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ06nf5jM6efekJco4tuixZW0bdbU62C80y8ZCtGblLMEfjKWBdt2fVhaSpb6oHhgqQKj91omUSO9xJyCQNb9U0HsbWX_2rjauxzT0uFgNFxnyXPOj2EgFV7hCEjH9jXEYmC6qYGrkDRrR1GxHEF_YpGzt-GM_vv1JjyHacFoJeE3ybjmnngLvSaT2Xi4TAFlto5K-yH4esAP4tNY0IwniwjME8Bv-59bEwr2oq8ATf4pKmtIlVmGtVFLBLcX9lWGAWG2MzFqABA"/>
+</div>
+<span>+142 attending</span>
+</div>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 rounded-lg border-2 border-primary bg-transparent py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-white">
+                                    RSVP Now
+                                </button>
+<button class="flex size-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Students playing basketball in an indoor gym" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVN5hlF2GG-VURDayoJzMJAkhuGkey1y0uN7LwOPS7K_3jj1Sm5l3-ZVv7dp7s31BaZQgPtgAMIgmX-4i_dtyAKh2-zUeCx8Mf7SMvWBQmHTD_XYRdgsLu_-ysmgCzvSPJoBwoBpcBc4MOkn0Ucx8BcJLSFbyhEErMuuuGbunPhI4-fw1TsWiqliskHYC7nKCHu6FP6rgEkF8O9KY2Y8dkChOXTUDNEMhVeFzg6sECxywA9pu3P-14KAqCBEAjbw2LSuBQraESQQ');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute right-3 top-3 rounded-full bg-white/20 p-2 backdrop-blur-md transition-colors hover:bg-white/40 cursor-pointer">
+<span class="material-symbols-outlined text-white text-[20px]">favorite_border</span>
+</div>
+<span class="absolute left-3 top-3 rounded-lg bg-emerald-500 px-2 py-1 text-xs font-bold uppercase text-white shadow-sm">Sports</span>
+<div class="absolute bottom-3 left-3">
+<span class="rounded-md bg-white/90 dark:bg-slate-900/90 px-2 py-1 text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+                                    OCT 25
+                                </span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>6:00 PM - 9:00 PM</span>
+</div>
+<h3 class="mb-2 text-lg font-bold leading-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                Varsity Basketball Game
+                            </h3>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="truncate">Main Gymnasium</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4">
+<div class="flex -space-x-2">
+<img alt="Attendee 1" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDICzhPpkqrDy5P8ZwVRtL_9Qu30Ngpwu7avOXiJi8W1Wrtd8aRak1HsPMqdgSWrHLgaUp_WBLQ0ziRaIRqOnWYdcl_MVrULNhS76OuOQ7R2j2_T7PjO4rCP0zHGp8eK2K0GgEsWf6opjwijZwOhmE2eNlxyOVXCdmPW6nmrhJVNN-vft34-etkRvmzhoUVVPvHY8v0lQ0lnnQwYy2IFj7Dik9mUvFhVG_jvUbZryJycMUOekiBuv9cdFfvl-qj59bw50njdFhxDA"/>
+<img alt="Attendee 2" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtONYHOu202db7zAriageOtPur_8pANctZqY9-2nyA3rtU8xTbBAECpoy_OgKbETM99T1jkHdxfTXooqAbuPRxlFZJsKuVKSF4FcXXYD-dEvvFgmlCbpUIi8zx4SEy_FZiUZcEkuSepen2hlDIBfbY6unCRaCxb2nI-OCNCjXHQtwTyJpR-3zVliIkKOjNoGudrTYXsdRDrPsotvukCOYKq37rOsu4y3KY8szECQqJJePfsgfyTpzTPOCTkvw0UppxdeonMzDOLw"/>
+</div>
+<span>+89 attending</span>
+</div>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 rounded-lg border-2 border-primary bg-transparent py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-white">
+                                    RSVP Now
+                                </button>
+<button class="flex size-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Close up of a painter's palette and brushes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAalzVlvfhMVHbPKUvCUoS5nOnQpfoca8oneJHXpb0ee2ab5LEBhSrI6yEqdsorNt0Ej61yQ6lwQUersvdVUfMMT1X7g_IAgXWEC3tEZCyaxhyyiQdQP-xZSUIfsiniIptw4nsvFFGEhHXa86xbIDEqM2328eTNkHM9c1BhN23Ic_qhYbfkUg1-e7gejfuUHfce7DEuzrKt1qe3RBwrEBZztN5bVD3lZsJx1BPt_Yd8rKL845kMnnQ1cbxlCEKoS6k1NToh8Ngeg');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute right-3 top-3 rounded-full bg-white/20 p-2 backdrop-blur-md transition-colors hover:bg-white/40 cursor-pointer">
+<span class="material-symbols-outlined text-white text-[20px]">favorite_border</span>
+</div>
+<span class="absolute left-3 top-3 rounded-lg bg-purple-500 px-2 py-1 text-xs font-bold uppercase text-white shadow-sm">Arts</span>
+<div class="absolute bottom-3 left-3">
+<span class="rounded-md bg-white/90 dark:bg-slate-900/90 px-2 py-1 text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+                                    OCT 26
+                                </span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>10:00 AM - 1:00 PM</span>
+</div>
+<h3 class="mb-2 text-lg font-bold leading-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                Community Art Workshop
+                            </h3>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="truncate">Art Studio 4, North Campus</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4">
+<div class="flex -space-x-2">
+<img alt="Attendee 1" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIc53aEJfLoIMF6SQzzw4pHxihKtFx6HybQhSs59ew1SLOM6iXCCgLxSEgVizuQVuhd25v-eFPpiLy9nm7Kgd5VgVFwwFQvGmy7YkLc7Vw01xhdgP8xAUSpSD6vLgqo3x9GGQ02QMquE1t0TGGoHagM9yH6xQMRqmTqGBVyedUtFFGrGbvuk3L_4PRs7lI31uBuBlXWv48GJjqJ8gb8m0tmK1k4WKx7uwqd5K9cVhnnDM1CzRFbVaz5yBYKlBcNihdiK_VHynHxg"/>
+<img alt="Attendee 2" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjQAxOmFXwUREW55y5MHwY2NcApiFZsxq1AzhbFHqgZTYjrVDNIQSW3mkBjkp5ZE9n4DVSXW82l4K1AufjiQT4D21g3QCIvfmc8MkKzPQhev5r_VBMzQIxPsQT34QHu4n_u3ns01y2f3C5nDc9u-vAauhjskYaQfNWHo-XOZ06Te_OFosYp4K25sdEy9Ixl0mdv4oopYiq4CQUCx4DeZW8D61Yv1dGn4hDx78nCLK4auS2ywadckzT_M8nCzFnmy0SsAb8B8lpVQ"/>
+<img alt="Attendee 3" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOzHF1TKMdKddMyAcOKgOFltqo_dxCnFv_OkEl7CjfSHT26ML6ujGBYUc16_eQinqMVrZMp01piGjwWNlUu6bUAgBSYxk4PEVZwZwJ0MBhipFfjRyEmtLdGUjd0-I3TwrIhc_ff2KudI-js9-Vht_W-c6S8WuY9ekd72jOoq2o60xPiebcUWItgBzwMhih7CnYA6zWcSc5p05ID6kwS6_e-GLY9KWG623HyeZRhmoY-7a1izijKDmfWVsnHFEznK-S7dlc0c76fw"/>
+</div>
+<span>+24 attending</span>
+</div>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 rounded-lg border-2 border-primary bg-transparent py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-white">
+                                    RSVP Now
+                                </button>
+<button class="flex size-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Group of students studying together with laptops" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9v_XVm-Eqw0MMK3iir3Irq3lCpWBJbj3ROZyfsCapXsJ9xdMMTKBa-L9CL1MymznFQQDcV_zEbmyaOwtdoFGw3Q92H4ZRIM30z7M6EtGiFGBXnKpglzYp4r1zFJaG8FHbLxkhly8EXHKX2VpljiObMEgjF-LowrIJuDb-RxXTORl31iFkTPIiEEU4GvC9ir742R8XM_zCRpuwnK7OX7sFCKApo4r16uPaiTbQS-EG72zPiyU2BdDGhkPhGZKtNgdK0MPu4wzSYw');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute right-3 top-3 rounded-full bg-white/20 p-2 backdrop-blur-md transition-colors hover:bg-white/40 cursor-pointer">
+<span class="material-symbols-outlined text-white text-[20px]">favorite_border</span>
+</div>
+<span class="absolute left-3 top-3 rounded-lg bg-blue-500 px-2 py-1 text-xs font-bold uppercase text-white shadow-sm">Academic</span>
+<div class="absolute bottom-3 left-3">
+<span class="rounded-md bg-white/90 dark:bg-slate-900/90 px-2 py-1 text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+                                    OCT 27
+                                </span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>3:30 PM - 5:00 PM</span>
+</div>
+<h3 class="mb-2 text-lg font-bold leading-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                Study Group: Physics
+                            </h3>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="truncate">Library, Room 304</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4">
+<div class="flex -space-x-2">
+<img alt="Attendee 1" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGvwdPkr6sq_Yc4BSEdJ9yLRnBdIVTPOHxAbOAvSFVs75L55klQ72UC_1UPjDcdZwLoz1_8MRRbw_qQHqq_N0xdgWZBZGdQvZjx92If-hg0H06_fmYSPfHk2t4rfCFhWP9bhS1I59RSL52XrT0cgrtbjREXNG5XPOvZazvCMB2P2FZyirFuRJcAvTygIULqt37HhnlWzqcXHrBRNO7urVmEqZxra4UXAgyOr_-XYbCo08YVb05PfN80rbXARxMHOjEbycN4PIwxg"/>
+<img alt="Attendee 2" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbofqFgT_jIQqmQ47wG1sAe-_KwUSb8Ud6d3mjds20lZyp4eqG_An5I_wNKU0c0NHxyQeLxhDBH-WYnZJ2RlxrKCxkZMXqvJFkWjr5ln7Eh_JzWwzZCItQv7647K9vk6Z12zhWjPd65Wg0nGEWpWC8D8TiiJwekBfjRWSMOYyNqfdGIRKgPBB56-_htypicuZClGW4f4FUyFzgR1b1pc5fEu2Nrb7UxV7wAndiRro59j8dDiqw-IWE1Zf_KJhfKgYqJX5LypfacQ"/>
+</div>
+<span>+12 attending</span>
+</div>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 rounded-lg border-2 border-primary bg-transparent py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-white">
+                                    RSVP Now
+                                </button>
+<button class="flex size-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="People at a networking event drinking coffee" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIjpxK950SMHavGqjKJYsfPAFrzKztHOQ3h8iaMiAjt_7d1SsgxaaKAHsSYnht2BXzok94bzK5dmVObro6sGk2PWr_LyFqURisPA6i-DESdYYVl0zxVYlZtjgsV_w980xcONunZuzDc1uzzbgl8zsQGyxLI1HMhslq3CSQBN9_kW_WXO2G_Pon9kIff9HwCGiFkQYuDA0RUoSH5-AgIeYFtcvlnmDlT4EAxjR7waCLIgoRNnLhvOiEAlxrrHcqHKobEeyjuoFcqg');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute right-3 top-3 rounded-full bg-white/20 p-2 backdrop-blur-md transition-colors hover:bg-white/40 cursor-pointer">
+<span class="material-symbols-outlined text-white text-[20px]">favorite_border</span>
+</div>
+<span class="absolute left-3 top-3 rounded-lg bg-pink-500 px-2 py-1 text-xs font-bold uppercase text-white shadow-sm">Social</span>
+<div class="absolute bottom-3 left-3">
+<span class="rounded-md bg-white/90 dark:bg-slate-900/90 px-2 py-1 text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+                                    OCT 28
+                                </span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>5:00 PM - 7:00 PM</span>
+</div>
+<h3 class="mb-2 text-lg font-bold leading-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                Friday Night Mixer
+                            </h3>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="truncate">Student Union, Rooftop</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4">
+<div class="flex -space-x-2">
+<img alt="Attendee 1" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_KHcSvI2vdC21oFafxloI0iV6atyB6N2P6BwCg91UdtY916NOe7TS3yE8V9_OT2e2-m-jKO0OPO9N1Hp4frR_kkX9ydK-dE-bU8wPhIN3cjz8Mxr9jkPb0cAXnu697l47Qx9Dty791FaZ2guzn2pJIy0j0uu4pzBzRwGysn9w3U9qy5C4rZsm61bgm_dEI1oZEjYCUxtsiuo_gAfI_dVwXNFTRTLrQY2kUfgx6C8XrMrtApvDtmijFyD5gBs0NI5i28EPQkyoEg"/>
+<img alt="Attendee 2" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzptQM5lr0etK7PbJl8dj_93K5clfxSR_eY4edWRn5qJx9Fmod6tPsvsXjtcRoSTFgC3gNpEwAqgx05HPeUNC4ehfkyr1e4eMZEXSC_GO9-BLOTb52LRJRo8uQqMVERTjwO_xwdQG4Vg5azzP5eYNpmWQ6rGeQvLvyuLOY-gnAGrQ2FwJitTOWP5-YA1mHTnYXqEiKYKY7f6A4lSsBQrHGRQFDyszuZq5sw7RchwuUKo8rO3AH_L0Pdr-SCYVeOFYmaxCgC-Ggwg"/>
+<img alt="Attendee 3" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4PTrOPCWgUloyQBTd0nOgZ-yNXx2fEEJGyax-FAhIp9rZhHM9wXNrSHR950vVBcbEFxemgf5wK16GlhB7Q8j5jFpL7-5M8_iT9bYNO_RvN9hK7t-yXJJe4ZqBSQC4evcLShvxMdbcOXbviF1gQhzer161t-BqaCUnmtfHurqt_p4av8d4tV8IBcUwsixCbqmm_Qg4PrM7VyyC95bIKFHM4Z9D8j7zrx5V8f_AxVzbshv3R28IvYCZNDYX1E3TB_DgTlYC7rrvBg"/>
+</div>
+<span>+210 attending</span>
+</div>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 rounded-lg border-2 border-primary bg-transparent py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-white">
+                                    RSVP Now
+                                </button>
+<button class="flex size-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Coding on laptop screen with code visible" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5-B4NRKlPZMCBbjfwDVRKB7Zg5gLcwwXfSMkD55nuCG2_mcYjZ7pZY5QatT_voAw9q1_C6BEpV4y8mi_X55Hw1ZVon5LAY4OA-yWh-iK0prm85ah6gEE7oMNYdXndmHBYBFyPOKyfMH-TAcAi2UIOICvudTh_n3y53NE8VD_910DYc25JO8I9ozxGcyi-j1P8fBt5KvrnATeG6NcRlsDL4OZfL4YYRBZVCikaJsXcqJzGS6tYkprPKDV65QwJuwokCbbys59I-A');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute right-3 top-3 rounded-full bg-white/20 p-2 backdrop-blur-md transition-colors hover:bg-white/40 cursor-pointer">
+<span class="material-symbols-outlined text-white text-[20px]">favorite_border</span>
+</div>
+<span class="absolute left-3 top-3 rounded-lg bg-teal-500 px-2 py-1 text-xs font-bold uppercase text-white shadow-sm">Career</span>
+<div class="absolute bottom-3 left-3">
+<span class="rounded-md bg-white/90 dark:bg-slate-900/90 px-2 py-1 text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+                                    NOV 01
+                                </span>
+</div>
+</div>
+<div class="flex flex-1 flex-col p-4">
+<div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>1:00 PM - 2:00 PM</span>
+</div>
+<h3 class="mb-2 text-lg font-bold leading-tight text-slate-900 dark:text-white group-hover:text-primary transition-colors">
+                                Tech Career Fair Prep
+                            </h3>
+<div class="mb-4 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="truncate">Career Center, Room 101</span>
+</div>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-4">
+<div class="flex -space-x-2">
+<img alt="Attendee 1" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB7qR-ZPl1vSXvU5j7JykH3rTVccDNfhBijQJEL7jg-GvuyGtlt6nLx_H3JBT12frQNOqtYvQOU8j5Xvrc9aiikvi420lxAv97mEYucAYSmWD3hEaneIp6Dvhj54Y6-e25ArgtMEvEYQJsnBzL3b6yygr07umqy9gPrW6ucXQTXszhVJWSoUhCHx-PmGA9CgeNxx23EWSIk5mIi-E8Wc0ljjKOBRfvnf8o_O3HbSmxYKZejE4tGWD3bN_zhbh28BKkFcCVHJmh3A"/>
+<img alt="Attendee 2" class="size-6 rounded-full border-2 border-white dark:border-slate-800" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnB_NrmNu_4In_sZPy-b7Djb3glkg2qrZD7idKV0b5A_l3tTTe2HCh76wxSWmCtGoolJw91gH9TpdQhhHGxVgFHd7EmQl1JEy9uDlHCSwcLDiBDLCbTGZ-ZF1WgPYIVv2MMJk2GhIvs9fq2Ekw_fWrDZoTywDy8AayZw-cSYo0bXd2tSATItdGLLDDxeq6w_j_x14y07AIAfN95FxU4Fxut8OcRWTfslXyr7Alxx2ZdP7riv4w3Pjyna47BnOY2WovY1zwa_dqmA"/>
+</div>
+<span>+55 attending</span>
+</div>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 rounded-lg border-2 border-primary bg-transparent py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-white">
+                                    RSVP Now
+                                </button>
+<button class="flex size-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Empty State (Hidden by default, shown for demonstration structure) -->
+<!-- 
+                <div class="flex flex-col items-center justify-center py-20 text-center">
+                    <div class="mb-4 flex size-20 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
+                         <span class="material-symbols-outlined text-4xl text-slate-400">event_busy</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">No events found</h3>
+                    <p class="text-slate-500 dark:text-slate-400">Try adjusting your filters or search terms.</p>
+                </div> 
+                -->
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8">
+<div class="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-6 md:flex-row lg:px-10">
+<p class="text-sm text-slate-500 dark:text-slate-400">© 2024 Campus Events. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

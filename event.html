@@ -1,0 +1,588 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Details - CampusEvents</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1f68f9",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2233",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121c] dark:text-white font-display min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e6ebf4] dark:border-[#2a3447] bg-card-light dark:bg-card-dark px-6 lg:px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#0d121c] dark:text-white">
+<div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">CampusEvents</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Browse Events</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">My Calendar</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full border border-[#e6ebf4] dark:border-[#2a3447] bg-[#f8f9fc] dark:bg-[#151c2b] focus-within:ring-2 ring-primary/20 transition-all">
+<div class="text-[#47649e] flex items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl bg-transparent focus:outline-0 focus:ring-0 border-none h-full placeholder:text-[#47649e] px-3 text-sm font-normal leading-normal dark:text-white" placeholder="Search events..." value=""/>
+</div>
+</label>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-[#e6ebf4] dark:hover:bg-[#2a3447] transition-colors relative">
+<span class="material-symbols-outlined text-[#0d121c] dark:text-white">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-white dark:ring-[#2a3447] shadow-sm" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9HxEYw7rkidCIxLSADjGeGlM7SlLURodSoSscJJQsWhaC-WO9t-7n7TH4pUeIyzyfZocLXfdNstAFydWXjtnC6oQJETkMeIq6nBRjZdXlZM55E33CIs5771-rZmZEJ2qBHhkE9EiT7baqa-z62vgwHIIlPqcEb_rELmtV5RsnhxHENeKr1eM6kBx12lQZMgDTN-FezLL71uHiYfMwdfm8ZaP-CttNLMRq3m7TPaRTsgsAc6WtT8uoS9tJqmqNSKn6EecLlKrNVg");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="layout-container flex h-full grow flex-col py-8 px-4 md:px-10 lg:px-40">
+<div class="layout-content-container mx-auto w-full max-w-[1200px] flex-1">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Main Event Info (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm text-[#47649e] dark:text-slate-400">
+<a class="hover:underline" href="#">Events</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:underline" href="#">Academic</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-[#0d121c] dark:text-white font-medium">Robotics Seminar</span>
+</div>
+<!-- Header Image -->
+<div class="w-full relative group overflow-hidden rounded-2xl shadow-sm aspect-video sm:aspect-[2/1] bg-gray-200 dark:bg-gray-800">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-105" data-alt="Students working on robotics project in a lab" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCwZkU2Q-pWLMgDfjpEKL54GuLFSpzmWfSpuW6p5lHUsmE9JZ6ZPwCfSEy0enFzIHRRjB1enuVAIh8CoDCja5upwMin6aXois3w96AjwZW_ifMDakKd3fDPwVSCRdY0hn4RC1rQWExx7OOIx9dNBsnCbCZqLtlXowDktyo-I-ZES6rVBsCN0wnTff9oTh5TrxzvCWlfFXIPtMmx3-lg7WQyj-UFcWx2BDadXx31Sb4yiUa8QdEGmigFnNHiJ_64KxhKoWjM_UnlTw");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-semibold rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span> Gallery
+                            </span>
+</div>
+</div>
+<!-- Title & Chips -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div>
+<h1 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] mb-2">Annual Spring Robotics Seminar</h1>
+<p class="text-[#47649e] dark:text-slate-400 text-base md:text-lg font-normal">Hosted by Computer Science Society</p>
+</div>
+<!-- Share buttons for mobile, hidden on desktop usually but keeping layout fluid -->
+<div class="flex gap-2">
+<button class="size-10 rounded-full bg-[#f0f4f9] dark:bg-[#2a3447] flex items-center justify-center text-[#47649e] hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="size-10 rounded-full bg-[#f0f4f9] dark:bg-[#2a3447] flex items-center justify-center text-[#47649e] hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-sm font-semibold">#Academic</span>
+<span class="px-3 py-1.5 rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 text-sm font-semibold">#FreeFood</span>
+<span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400 text-sm font-semibold">#Networking</span>
+</div>
+</div>
+<div class="h-px w-full bg-[#e6ebf4] dark:bg-[#2a3447]"></div>
+<!-- Description -->
+<div class="flex flex-col gap-4">
+<h3 class="text-xl font-bold">About this event</h3>
+<div class="text-[#47649e] dark:text-slate-300 text-base leading-relaxed space-y-4">
+<p>
+                                Join us for an afternoon of innovation and technology! The Computer Science Society is proud to present the Annual Spring Robotics Seminar. This year, we are focusing on AI integration in autonomous systems.
+                            </p>
+<p>
+                                We will have guest speakers from leading tech companies, live demonstrations of student projects, and a networking session with alumni. Whether you are a seasoned coder or just curious about robotics, this event is for you.
+                            </p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Keynote speech by Dr. Alan Grant</li>
+<li>Interactive workshops</li>
+<li>Free pizza and refreshments</li>
+</ul>
+</div>
+</div>
+<!-- Organizer -->
+<div class="flex flex-col gap-4 mt-4">
+<h3 class="text-xl font-bold">Organizer</h3>
+<div class="flex items-center justify-between p-4 rounded-xl border border-[#e6ebf4] dark:border-[#2a3447] bg-card-light dark:bg-card-dark shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-cover bg-center ring-2 ring-primary/20" data-alt="Organizer Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0R8HUoih3_D4pQxxSSS6QxRMJ7-7LQZtj3idEzvcT1vl6tZdYvNa0dwspbJ37_fYH3X03YswOfcklJqF2s5GakK6gW8cUo0VR1umBw-RhO6oHZWVXEIS6XCkNGib7Tx0r6DhB9_UduFGWJ5eZQtTyXyui4BZ2iDhJNt5Pu1gFqheXe3FAiXkx0XGvPbVgIMiuZG7PDQ5yLPmS6rUBv0eOT3ZgPEMolQ14TO8qjMLxarjPqn6m0hD_Du7_GpLmr7t5_zGLgcHCow");'></div>
+<div>
+<p class="font-bold text-lg">Computer Science Society</p>
+<p class="text-sm text-[#47649e] dark:text-slate-400">2.4k followers</p>
+</div>
+</div>
+<button class="px-4 py-2 rounded-lg border border-[#e6ebf4] dark:border-[#2a3447] font-semibold text-sm hover:bg-[#f8f9fc] dark:hover:bg-[#2a3447] transition-colors">
+                                View Profile
+                            </button>
+</div>
+</div>
+<!-- Map -->
+<div class="flex flex-col gap-4 mt-2">
+<h3 class="text-xl font-bold">Location</h3>
+<div class="w-full h-64 rounded-xl overflow-hidden relative shadow-sm" data-location="Student Union Building Map" style="https://lh3.googleusercontent.com/aida-public/AB6AXuAvQNSbFAA4UPecJu_Dj13aV9F_JmZ8K9CFOTn_18LGOHs0AXIDkFeKQabIP84-lxAXG0kOcBfmomqjJYq4HOP1TNwwDW_ABsaYCKeFP3URX_U0UcdyT2v2S3LzdvWBMy1jXceUKUlkqLXBzFcq_hot5Hsvg2LaEnCzuy6fVqpGBTwlOEdHxjanYR4vxOR93hAci555Cya2K-UJrBJUPBxIgiSRH1weIJUtkKwgaENP2lP62E9VuftBFSITbiXOmMnT3hbJODx_Rw">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Map showing location of Student Union Hall B" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0G8K_W5hIcE6Tp_ILPuYQUsnFEC_KF2N2VUiqc80GSxhIYfZcU8RFYowFr240HGKNjvefY-amsl_VyBVCNneJh3dujfrm9_57NPsGQoolRQgyWmerhNikZ-mriXKxF3b6YNVTwWOlfoc_-2SErzBH1N7IWNRGm5lz5QCUo55mh-tuHnsdiIc2dv1-BKzn27Kj6UXk6srcoBof33nMJMThJJMYBi83AkZbDbl382mkISQbiDh8CF22GOwEVmWRIVnsWL3sNq1zfQ");'></div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/10 hover:bg-transparent transition-colors cursor-pointer group">
+<div class="bg-white dark:bg-card-dark px-4 py-2 rounded-lg shadow-lg flex items-center gap-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-red-500">location_on</span>
+<span class="font-semibold text-sm">Student Union, Hall B</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Action Card (4 cols) -->
+<div class="lg:col-span-4">
+<div class="sticky top-24 flex flex-col gap-6">
+<!-- Action Card -->
+<div class="flex flex-col gap-6 p-6 rounded-2xl bg-card-light dark:bg-card-dark border border-[#e6ebf4] dark:border-[#2a3447] shadow-lg shadow-slate-200/50 dark:shadow-none">
+<!-- Date & Time Row -->
+<div class="flex items-start gap-4">
+<div class="flex items-center justify-center rounded-lg bg-[#f0f4f9] dark:bg-[#2a3447] text-primary shrink-0 size-12">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<div>
+<p class="font-bold text-lg">Monday, Oct 14</p>
+<p class="text-[#47649e] dark:text-slate-400">2:00 PM - 5:00 PM</p>
+<a class="text-primary text-xs font-semibold mt-1 inline-block hover:underline" href="#">Add to Calendar</a>
+</div>
+</div>
+<!-- Location Row -->
+<div class="flex items-start gap-4">
+<div class="flex items-center justify-center rounded-lg bg-[#f0f4f9] dark:bg-[#2a3447] text-primary shrink-0 size-12">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="font-bold text-lg">Student Union</p>
+<p class="text-[#47649e] dark:text-slate-400">Hall B, Main Campus</p>
+<a class="text-primary text-xs font-semibold mt-1 inline-block hover:underline" href="#">Get Directions</a>
+</div>
+</div>
+<!-- Attendees Avatar Pile -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex -space-x-3">
+<img alt="Attendee 1" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeFgj2Cs66gxNMLTEiIK6IqpqqLI78eUNWYFS9cmKdTSoK3jEywTGe3vD-wHBX8kGP4M9X9QPId5g0RzB5-V5upRdeY-LhBX_XNm1-z3euvr59DxoV4Tgau3BFvaLd8rXq756qu1LjY6aJ0-6_G8E6DdJfjG7wjjInxtAHsVUTyXc1yDaZGN1T9BQS__NxQiajjaiySKRHFPvYqyC7NiVGVgdjXreTgBnJsOjqahQoa3xrTw-fNGZF7YB61cHglrf6UJuW7czG1Q"/>
+<img alt="Attendee 2" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRI064FYXoMY_WFW8EAffodV4kAeqXDUzQzwiCpKhgYi4ghFdLXdVKexwypWZ_RPJEnFkdMzcorHPq3BVkb1wQtquq0AmnQ_vlqPq7cLs8rGjpOxpJdghbBGJtxxHqW8E9fJZ842pONDNvTlpv335IaF6RrqC7CYSknsMQ0_FlQnPiI8nwsL3AZwUSjXTA6aSFkU2rNUyM-zKZDOlXU82zaDvwfQ7AzzrCJuYhzVhbfOy79i_V_DDPjwtcEvPtSIbHZN2wnlWMVg"/>
+<img alt="Attendee 3" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaK9XJJvf9YJV4h-rRtkVa94kB5KyS3rl_bEk44o2EC7O-GxcVOgXzTLEPIpBmwREGNJaYYllVjFN3k84U5oSP-l5zMkcxTOUx1yGbg-XYxCrswIE8zzpPc80MX3gWaddmXyBIjlDz6SBMIF4zTsX5qlUKl1dQW3RRPzatY9KG34LZ32XT4BtASr_Y3__gtXZanKb6A4nS_6_Wu3Z4odQV24l_rCKDIhlkXWo75fJvEV_Wu_PymPtpv8OKvUfEOLHpeNP-PwDFVw"/>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-[10px] font-bold text-gray-600 dark:text-gray-300">+139</div>
+</div>
+<span class="text-sm font-medium text-[#47649e] dark:text-slate-400">142 going</span>
+</div>
+<!-- RSVP Actions -->
+<div class="flex flex-col gap-3 mt-2">
+<button class="w-full h-12 rounded-xl bg-primary hover:bg-blue-700 text-white font-bold shadow-md shadow-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+                                    RSVP Now
+                                </button>
+<button class="w-full h-12 rounded-xl bg-transparent border border-[#e6ebf4] dark:border-[#2a3447] text-[#0d121c] dark:text-white font-semibold hover:bg-[#f8f9fc] dark:hover:bg-[#2a3447] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">star</span>
+                                    Interested
+                                </button>
+</div>
+<div class="h-px w-full bg-[#e6ebf4] dark:bg-[#2a3447]"></div>
+<!-- Reminder Toggle -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#47649e]">notifications_active</span>
+<span class="text-sm font-medium">Remind me 1h before</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Social Share (Secondary Card) -->
+<div class="p-6 rounded-2xl bg-card-light dark:bg-card-dark border border-[#e6ebf4] dark:border-[#2a3447] flex flex-col gap-4">
+<p class="font-bold text-sm uppercase tracking-wide text-[#47649e] dark:text-slate-500">Share with friends</p>
+<div class="flex items-center gap-4">
+<button aria-label="Copy Link" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-primary hover:text-white transition-all group">
+<span class="material-symbols-outlined text-[20px] text-[#47649e] dark:text-slate-300 group-hover:text-white">link</span>
+</button>
+<button aria-label="Share on Twitter" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-[#1DA1F2] hover:text-white transition-all group">
+<!-- Simple SVG for Twitter/X generic icon placeholder -->
+<svg class="w-5 h-5 fill-current text-[#47649e] dark:text-slate-300 group-hover:text-white" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg>
+</button>
+<button aria-label="Share on Instagram" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-[#E1306C] hover:text-white transition-all group">
+<svg class="w-5 h-5 fill-current text-[#47649e] dark:text-slate-300 group-hover:text-white" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</button>
+<button aria-label="Share via Email" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-green-600 hover:text-white transition-all group">
+<span class="material-symbols-outlined text-[20px] text-[#47649e] dark:text-slate-300 group-hover:text-white">mail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- More Like This / Footer Area -->
+<div class="mt-16 border-t border-[#e6ebf4] dark:border-[#2a3447] pt-8 mb-12">
+<h2 class="text-2xl font-bold mb-6">You might also like</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Recommendation Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-xl bg-gray-200 overflow-hidden relative mb-3">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOwLBqNyXyTkA-TeTkgz_CQQ2RMeFvR7q_gDNwqs91iZ5YBJwWrclkelcCJBPjFhlDNcdwWPciHXQbfisKPe1DIeV9yQWfJFOvruQ3Okg6Ld2Fqta1VF4fcSB_BuCx5CXuiEG7Tes0OjjX_tW99wfCThv9gR_T5eH6oRDdMABzgLu7w0rS3NB5nn_nYq2oa4aKIDRbKqXybiCfmmaWBAgcbkDAA2FBXXGLeosfCiTbJNGRI__4PuS2hpyygakL6c2pp0LOkco9eg");'></div>
+</div>
+<p class="text-xs font-semibold text-primary mb-1">TOMORROW, 5:00 PM</p>
+<h4 class="font-bold text-lg leading-tight group-hover:text-primary transition-colors">Intro to Machine Learning</h4>
+<p class="text-sm text-[#47649e] dark:text-slate-400 mt-1">Science Hall A</p>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-xl bg-gray-200 overflow-hidden relative mb-3">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCXzpf70asyE200nQ4NI-LfZMtSUIZeoLQeohTOsLR8xRrFmbifWDgh5sp4NapGti4rd77XRDuFM-RpSXimYLSsQ22izU26oSxyOPE5UpmY-60LdJZV4XPnXWxryd5kL0gbZmq8vUVpe53DL7cuStR3xahioNy27y49MpExgTnPzKXkGE_JVj1Urt3aJB--cnW2noL0EOBxnF1rKY_n9Rsqf_q_4wzbUSVSsKDqatztwmECZ2eiqyZPnM3d9jYDyFscaW2x0scC6Q");'></div>
+</div>
+<p class="text-xs font-semibold text-primary mb-1">OCT 16, 7:00 PM</p>
+<h4 class="font-bold text-lg leading-tight group-hover:text-primary transition-colors">Campus Movie Night</h4>
+<p class="text-sm text-[#47649e] dark:text-slate-400 mt-1">Main Quad</p>
+</div>
+<!-- Recommendation Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-xl bg-gray-200 overflow-hidden relative mb-3">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxyZeLfUIQ6R7Nj-_ELoSltn3i56Rfb1osGsrE_Rp_6jMXFrZI78_yj7yBU8A5-uGczKxecugF4kKIV0DZghM44X1rjxFn9AzRDovKWXhjEPJl0A0VdKCvW7G58xOQX4OJCszx0TNRwYjXZ7kSbIzddamWT1QsvEtYjtJBzDBh96iDX9bid_HnaHEwyAdeJCDuP8TnoujRINjqP0aT0CtZIFWW30oqnsTl4_q9gI2WQwA4h8Nm-p7x0HpbCqmpGiL6UW4_2s2gmg");'></div>
+</div>
+<p class="text-xs font-semibold text-primary mb-1">OCT 18, 12:00 PM</p>
+<h4 class="font-bold text-lg leading-tight group-hover:text-primary transition-colors">Start-up Career Fair</h4>
+<p class="text-sm text-[#47649e] dark:text-slate-400 mt-1">Exhibition Center</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+=======
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Details - CampusEvents</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1f68f9",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2233",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121c] dark:text-white font-display min-h-screen flex flex-col overflow-x-hidden transition-colors duration-200">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e6ebf4] dark:border-[#2a3447] bg-card-light dark:bg-card-dark px-6 lg:px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#0d121c] dark:text-white">
+<div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">CampusEvents</h2>
+</div>
+<nav class="hidden md:flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Browse Events</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">My Calendar</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 md:gap-8">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full border border-[#e6ebf4] dark:border-[#2a3447] bg-[#f8f9fc] dark:bg-[#151c2b] focus-within:ring-2 ring-primary/20 transition-all">
+<div class="text-[#47649e] flex items-center justify-center pl-4 rounded-l-xl">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl bg-transparent focus:outline-0 focus:ring-0 border-none h-full placeholder:text-[#47649e] px-3 text-sm font-normal leading-normal dark:text-white" placeholder="Search events..." value=""/>
+</div>
+</label>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-[#e6ebf4] dark:hover:bg-[#2a3447] transition-colors relative">
+<span class="material-symbols-outlined text-[#0d121c] dark:text-white">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-white dark:ring-[#2a3447] shadow-sm" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9HxEYw7rkidCIxLSADjGeGlM7SlLURodSoSscJJQsWhaC-WO9t-7n7TH4pUeIyzyfZocLXfdNstAFydWXjtnC6oQJETkMeIq6nBRjZdXlZM55E33CIs5771-rZmZEJ2qBHhkE9EiT7baqa-z62vgwHIIlPqcEb_rELmtV5RsnhxHENeKr1eM6kBx12lQZMgDTN-FezLL71uHiYfMwdfm8ZaP-CttNLMRq3m7TPaRTsgsAc6WtT8uoS9tJqmqNSKn6EecLlKrNVg");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="layout-container flex h-full grow flex-col py-8 px-4 md:px-10 lg:px-40">
+<div class="layout-content-container mx-auto w-full max-w-[1200px] flex-1">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Main Event Info (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm text-[#47649e] dark:text-slate-400">
+<a class="hover:underline" href="#">Events</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:underline" href="#">Academic</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-[#0d121c] dark:text-white font-medium">Robotics Seminar</span>
+</div>
+<!-- Header Image -->
+<div class="w-full relative group overflow-hidden rounded-2xl shadow-sm aspect-video sm:aspect-[2/1] bg-gray-200 dark:bg-gray-800">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-700 group-hover:scale-105" data-alt="Students working on robotics project in a lab" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCwZkU2Q-pWLMgDfjpEKL54GuLFSpzmWfSpuW6p5lHUsmE9JZ6ZPwCfSEy0enFzIHRRjB1enuVAIh8CoDCja5upwMin6aXois3w96AjwZW_ifMDakKd3fDPwVSCRdY0hn4RC1rQWExx7OOIx9dNBsnCbCZqLtlXowDktyo-I-ZES6rVBsCN0wnTff9oTh5TrxzvCWlfFXIPtMmx3-lg7WQyj-UFcWx2BDadXx31Sb4yiUa8QdEGmigFnNHiJ_64KxhKoWjM_UnlTw");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-semibold rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span> Gallery
+                            </span>
+</div>
+</div>
+<!-- Title & Chips -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div>
+<h1 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] mb-2">Annual Spring Robotics Seminar</h1>
+<p class="text-[#47649e] dark:text-slate-400 text-base md:text-lg font-normal">Hosted by Computer Science Society</p>
+</div>
+<!-- Share buttons for mobile, hidden on desktop usually but keeping layout fluid -->
+<div class="flex gap-2">
+<button class="size-10 rounded-full bg-[#f0f4f9] dark:bg-[#2a3447] flex items-center justify-center text-[#47649e] hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="size-10 rounded-full bg-[#f0f4f9] dark:bg-[#2a3447] flex items-center justify-center text-[#47649e] hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-sm font-semibold">#Academic</span>
+<span class="px-3 py-1.5 rounded-lg bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 text-sm font-semibold">#FreeFood</span>
+<span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400 text-sm font-semibold">#Networking</span>
+</div>
+</div>
+<div class="h-px w-full bg-[#e6ebf4] dark:bg-[#2a3447]"></div>
+<!-- Description -->
+<div class="flex flex-col gap-4">
+<h3 class="text-xl font-bold">About this event</h3>
+<div class="text-[#47649e] dark:text-slate-300 text-base leading-relaxed space-y-4">
+<p>
+                                Join us for an afternoon of innovation and technology! The Computer Science Society is proud to present the Annual Spring Robotics Seminar. This year, we are focusing on AI integration in autonomous systems.
+                            </p>
+<p>
+                                We will have guest speakers from leading tech companies, live demonstrations of student projects, and a networking session with alumni. Whether you are a seasoned coder or just curious about robotics, this event is for you.
+                            </p>
+<ul class="list-disc pl-5 space-y-1">
+<li>Keynote speech by Dr. Alan Grant</li>
+<li>Interactive workshops</li>
+<li>Free pizza and refreshments</li>
+</ul>
+</div>
+</div>
+<!-- Organizer -->
+<div class="flex flex-col gap-4 mt-4">
+<h3 class="text-xl font-bold">Organizer</h3>
+<div class="flex items-center justify-between p-4 rounded-xl border border-[#e6ebf4] dark:border-[#2a3447] bg-card-light dark:bg-card-dark shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-cover bg-center ring-2 ring-primary/20" data-alt="Organizer Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0R8HUoih3_D4pQxxSSS6QxRMJ7-7LQZtj3idEzvcT1vl6tZdYvNa0dwspbJ37_fYH3X03YswOfcklJqF2s5GakK6gW8cUo0VR1umBw-RhO6oHZWVXEIS6XCkNGib7Tx0r6DhB9_UduFGWJ5eZQtTyXyui4BZ2iDhJNt5Pu1gFqheXe3FAiXkx0XGvPbVgIMiuZG7PDQ5yLPmS6rUBv0eOT3ZgPEMolQ14TO8qjMLxarjPqn6m0hD_Du7_GpLmr7t5_zGLgcHCow");'></div>
+<div>
+<p class="font-bold text-lg">Computer Science Society</p>
+<p class="text-sm text-[#47649e] dark:text-slate-400">2.4k followers</p>
+</div>
+</div>
+<button class="px-4 py-2 rounded-lg border border-[#e6ebf4] dark:border-[#2a3447] font-semibold text-sm hover:bg-[#f8f9fc] dark:hover:bg-[#2a3447] transition-colors">
+                                View Profile
+                            </button>
+</div>
+</div>
+<!-- Map -->
+<div class="flex flex-col gap-4 mt-2">
+<h3 class="text-xl font-bold">Location</h3>
+<div class="w-full h-64 rounded-xl overflow-hidden relative shadow-sm" data-location="Student Union Building Map" style="https://lh3.googleusercontent.com/aida-public/AB6AXuAvQNSbFAA4UPecJu_Dj13aV9F_JmZ8K9CFOTn_18LGOHs0AXIDkFeKQabIP84-lxAXG0kOcBfmomqjJYq4HOP1TNwwDW_ABsaYCKeFP3URX_U0UcdyT2v2S3LzdvWBMy1jXceUKUlkqLXBzFcq_hot5Hsvg2LaEnCzuy6fVqpGBTwlOEdHxjanYR4vxOR93hAci555Cya2K-UJrBJUPBxIgiSRH1weIJUtkKwgaENP2lP62E9VuftBFSITbiXOmMnT3hbJODx_Rw">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Map showing location of Student Union Hall B" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0G8K_W5hIcE6Tp_ILPuYQUsnFEC_KF2N2VUiqc80GSxhIYfZcU8RFYowFr240HGKNjvefY-amsl_VyBVCNneJh3dujfrm9_57NPsGQoolRQgyWmerhNikZ-mriXKxF3b6YNVTwWOlfoc_-2SErzBH1N7IWNRGm5lz5QCUo55mh-tuHnsdiIc2dv1-BKzn27Kj6UXk6srcoBof33nMJMThJJMYBi83AkZbDbl382mkISQbiDh8CF22GOwEVmWRIVnsWL3sNq1zfQ");'></div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/10 hover:bg-transparent transition-colors cursor-pointer group">
+<div class="bg-white dark:bg-card-dark px-4 py-2 rounded-lg shadow-lg flex items-center gap-2 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-red-500">location_on</span>
+<span class="font-semibold text-sm">Student Union, Hall B</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Action Card (4 cols) -->
+<div class="lg:col-span-4">
+<div class="sticky top-24 flex flex-col gap-6">
+<!-- Action Card -->
+<div class="flex flex-col gap-6 p-6 rounded-2xl bg-card-light dark:bg-card-dark border border-[#e6ebf4] dark:border-[#2a3447] shadow-lg shadow-slate-200/50 dark:shadow-none">
+<!-- Date & Time Row -->
+<div class="flex items-start gap-4">
+<div class="flex items-center justify-center rounded-lg bg-[#f0f4f9] dark:bg-[#2a3447] text-primary shrink-0 size-12">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<div>
+<p class="font-bold text-lg">Monday, Oct 14</p>
+<p class="text-[#47649e] dark:text-slate-400">2:00 PM - 5:00 PM</p>
+<a class="text-primary text-xs font-semibold mt-1 inline-block hover:underline" href="#">Add to Calendar</a>
+</div>
+</div>
+<!-- Location Row -->
+<div class="flex items-start gap-4">
+<div class="flex items-center justify-center rounded-lg bg-[#f0f4f9] dark:bg-[#2a3447] text-primary shrink-0 size-12">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="font-bold text-lg">Student Union</p>
+<p class="text-[#47649e] dark:text-slate-400">Hall B, Main Campus</p>
+<a class="text-primary text-xs font-semibold mt-1 inline-block hover:underline" href="#">Get Directions</a>
+</div>
+</div>
+<!-- Attendees Avatar Pile -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex -space-x-3">
+<img alt="Attendee 1" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeFgj2Cs66gxNMLTEiIK6IqpqqLI78eUNWYFS9cmKdTSoK3jEywTGe3vD-wHBX8kGP4M9X9QPId5g0RzB5-V5upRdeY-LhBX_XNm1-z3euvr59DxoV4Tgau3BFvaLd8rXq756qu1LjY6aJ0-6_G8E6DdJfjG7wjjInxtAHsVUTyXc1yDaZGN1T9BQS__NxQiajjaiySKRHFPvYqyC7NiVGVgdjXreTgBnJsOjqahQoa3xrTw-fNGZF7YB61cHglrf6UJuW7czG1Q"/>
+<img alt="Attendee 2" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRI064FYXoMY_WFW8EAffodV4kAeqXDUzQzwiCpKhgYi4ghFdLXdVKexwypWZ_RPJEnFkdMzcorHPq3BVkb1wQtquq0AmnQ_vlqPq7cLs8rGjpOxpJdghbBGJtxxHqW8E9fJZ842pONDNvTlpv335IaF6RrqC7CYSknsMQ0_FlQnPiI8nwsL3AZwUSjXTA6aSFkU2rNUyM-zKZDOlXU82zaDvwfQ7AzzrCJuYhzVhbfOy79i_V_DDPjwtcEvPtSIbHZN2wnlWMVg"/>
+<img alt="Attendee 3" class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaK9XJJvf9YJV4h-rRtkVa94kB5KyS3rl_bEk44o2EC7O-GxcVOgXzTLEPIpBmwREGNJaYYllVjFN3k84U5oSP-l5zMkcxTOUx1yGbg-XYxCrswIE8zzpPc80MX3gWaddmXyBIjlDz6SBMIF4zTsX5qlUKl1dQW3RRPzatY9KG34LZ32XT4BtASr_Y3__gtXZanKb6A4nS_6_Wu3Z4odQV24l_rCKDIhlkXWo75fJvEV_Wu_PymPtpv8OKvUfEOLHpeNP-PwDFVw"/>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-card-dark bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-[10px] font-bold text-gray-600 dark:text-gray-300">+139</div>
+</div>
+<span class="text-sm font-medium text-[#47649e] dark:text-slate-400">142 going</span>
+</div>
+<!-- RSVP Actions -->
+<div class="flex flex-col gap-3 mt-2">
+<button class="w-full h-12 rounded-xl bg-primary hover:bg-blue-700 text-white font-bold shadow-md shadow-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+                                    RSVP Now
+                                </button>
+<button class="w-full h-12 rounded-xl bg-transparent border border-[#e6ebf4] dark:border-[#2a3447] text-[#0d121c] dark:text-white font-semibold hover:bg-[#f8f9fc] dark:hover:bg-[#2a3447] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">star</span>
+                                    Interested
+                                </button>
+</div>
+<div class="h-px w-full bg-[#e6ebf4] dark:bg-[#2a3447]"></div>
+<!-- Reminder Toggle -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#47649e]">notifications_active</span>
+<span class="text-sm font-medium">Remind me 1h before</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Social Share (Secondary Card) -->
+<div class="p-6 rounded-2xl bg-card-light dark:bg-card-dark border border-[#e6ebf4] dark:border-[#2a3447] flex flex-col gap-4">
+<p class="font-bold text-sm uppercase tracking-wide text-[#47649e] dark:text-slate-500">Share with friends</p>
+<div class="flex items-center gap-4">
+<button aria-label="Copy Link" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-primary hover:text-white transition-all group">
+<span class="material-symbols-outlined text-[20px] text-[#47649e] dark:text-slate-300 group-hover:text-white">link</span>
+</button>
+<button aria-label="Share on Twitter" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-[#1DA1F2] hover:text-white transition-all group">
+<!-- Simple SVG for Twitter/X generic icon placeholder -->
+<svg class="w-5 h-5 fill-current text-[#47649e] dark:text-slate-300 group-hover:text-white" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg>
+</button>
+<button aria-label="Share on Instagram" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-[#E1306C] hover:text-white transition-all group">
+<svg class="w-5 h-5 fill-current text-[#47649e] dark:text-slate-300 group-hover:text-white" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</button>
+<button aria-label="Share via Email" class="size-10 rounded-full bg-[#e6ebf4] dark:bg-[#2a3447] flex items-center justify-center hover:bg-green-600 hover:text-white transition-all group">
+<span class="material-symbols-outlined text-[20px] text-[#47649e] dark:text-slate-300 group-hover:text-white">mail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- More Like This / Footer Area -->
+<div class="mt-16 border-t border-[#e6ebf4] dark:border-[#2a3447] pt-8 mb-12">
+<h2 class="text-2xl font-bold mb-6">You might also like</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Recommendation Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-xl bg-gray-200 overflow-hidden relative mb-3">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOwLBqNyXyTkA-TeTkgz_CQQ2RMeFvR7q_gDNwqs91iZ5YBJwWrclkelcCJBPjFhlDNcdwWPciHXQbfisKPe1DIeV9yQWfJFOvruQ3Okg6Ld2Fqta1VF4fcSB_BuCx5CXuiEG7Tes0OjjX_tW99wfCThv9gR_T5eH6oRDdMABzgLu7w0rS3NB5nn_nYq2oa4aKIDRbKqXybiCfmmaWBAgcbkDAA2FBXXGLeosfCiTbJNGRI__4PuS2hpyygakL6c2pp0LOkco9eg");'></div>
+</div>
+<p class="text-xs font-semibold text-primary mb-1">TOMORROW, 5:00 PM</p>
+<h4 class="font-bold text-lg leading-tight group-hover:text-primary transition-colors">Intro to Machine Learning</h4>
+<p class="text-sm text-[#47649e] dark:text-slate-400 mt-1">Science Hall A</p>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-xl bg-gray-200 overflow-hidden relative mb-3">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCXzpf70asyE200nQ4NI-LfZMtSUIZeoLQeohTOsLR8xRrFmbifWDgh5sp4NapGti4rd77XRDuFM-RpSXimYLSsQ22izU26oSxyOPE5UpmY-60LdJZV4XPnXWxryd5kL0gbZmq8vUVpe53DL7cuStR3xahioNy27y49MpExgTnPzKXkGE_JVj1Urt3aJB--cnW2noL0EOBxnF1rKY_n9Rsqf_q_4wzbUSVSsKDqatztwmECZ2eiqyZPnM3d9jYDyFscaW2x0scC6Q");'></div>
+</div>
+<p class="text-xs font-semibold text-primary mb-1">OCT 16, 7:00 PM</p>
+<h4 class="font-bold text-lg leading-tight group-hover:text-primary transition-colors">Campus Movie Night</h4>
+<p class="text-sm text-[#47649e] dark:text-slate-400 mt-1">Main Quad</p>
+</div>
+<!-- Recommendation Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/3] rounded-xl bg-gray-200 overflow-hidden relative mb-3">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract colorful pattern" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxyZeLfUIQ6R7Nj-_ELoSltn3i56Rfb1osGsrE_Rp_6jMXFrZI78_yj7yBU8A5-uGczKxecugF4kKIV0DZghM44X1rjxFn9AzRDovKWXhjEPJl0A0VdKCvW7G58xOQX4OJCszx0TNRwYjXZ7kSbIzddamWT1QsvEtYjtJBzDBh96iDX9bid_HnaHEwyAdeJCDuP8TnoujRINjqP0aT0CtZIFWW30oqnsTl4_q9gI2WQwA4h8Nm-p7x0HpbCqmpGiL6UW4_2s2gmg");'></div>
+</div>
+<p class="text-xs font-semibold text-primary mb-1">OCT 18, 12:00 PM</p>
+<h4 class="font-bold text-lg leading-tight group-hover:text-primary transition-colors">Start-up Career Fair</h4>
+<p class="text-sm text-[#47649e] dark:text-slate-400 mt-1">Exhibition Center</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+>>>>>>> 9ee020c1ea02c2bb39b1a08a1964c863f1f306a1
+</body></html>
