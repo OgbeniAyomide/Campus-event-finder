@@ -73,18 +73,29 @@
      <div>   <!--search-->
         <div class="hidden lg:block">
     <label class="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2.5 transition-colors focus-within:ring-2 focus-within:ring-primary/50">
-        <div class="text-gray-700 text-sm">
-            <i class="fas fa-search"></i>
-        </div>
-        <input type="text" class="w-64 border-none bg-transparent p-0 text-sm font-medium text-slate-800 placeholder-slate-500 focus:ring-0 dark:text-white dark:placeholder-slate-400 " placeholder="Search events, clubs....">
-    </label>
-        </div>
+    <div class="text-gray-700 text-sm">
+        <i class="fas fa-search"></i>
+    </div>
+    <input 
+        id="search-input" 
+        type="text" 
+        class="w-64 border-none bg-transparent p-0 text-sm font-medium text-slate-800 placeholder-slate-500 focus:ring-0 dark:text-white dark:placeholder-slate-400" 
+        placeholder="Search events, clubs...."
+    >
+    <button 
+        class="text-gray-700 text-sm hover:text-primary transition-colors cursor-pointer" 
+        type="button"
+        onclick="document.getElementById('search-input').value = ''; document.getElementById('search-input').dispatchEvent(new Event('input'));"
+    >
+        <i class="fa-regular fa-circle-right"></i>
+    </button>
+</label>    </div>
      </div>
 
      <div>   <!--nav links-->
         <nav class="md:flex items-center justify-center space-x-6 hidden ">
-            <a href="#" class="text-blue-500 text-sm">Home</a>
-            <a href="#" class="text-gray-800 text-sm hover:text-blue-500">My events</a>
+            <a href="index.html" class="text-blue-500 text-sm">Home</a>
+            <a href="create_events.html" class="text-gray-800 text-sm hover:text-blue-500">My events</a>
             <a href="#" class="text-gray-800 text-sm hover:text-blue-500">Saved</a>
            
         </nav>
@@ -118,10 +129,10 @@
     class="mt-6 hidden rounded-lg bg-white p-4 shadow md:hidden"
   >
     <ul class="flex flex-col space-y-4 text-sm font-semibold ">
-      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">Home</a></li>
-      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">About</a></li>
-      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">Services</a></li>
-      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">Contact</a></li>
+      <li class="hover:text-xl hover:text-primary"><a href="index" class="block">Home</a></li>
+      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">My Events</a></li>
+      <li class="hover:text-xl hover:text-primary"><a href="#" class="block">Saved</a></li>
+
     </ul>
   </nav>
 
@@ -175,7 +186,7 @@
                      <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                         <i class="fas fa-search"></i>
                     </span>
-                    <input type="text" name="" id="" class="h-10 w-full rounded-xl shadow-sm border-slate-200 dark:border-slate-700 focus:ring-2 focus: border-primary/50 pl-10 text-sm" placeholder="Search keywords">
+                    <input type="text" name=""  id="search-input"  class="h-10 w-full rounded-xl shadow-sm border-slate-200 dark:border-slate-700 focus:ring-2 focus: border-primary/50 pl-10 text-sm" placeholder="Search keywords">
                 </div>
                 <div class="relative min-w-[120px]">
                          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
@@ -197,9 +208,19 @@
         </div>
     </section>
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="events"><!--Grid section-->
-        <article class=" event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100"data-category="academic" id="academic">
+        <article class=" event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100"
+        data-title="Intro to AI Seminar"
+        data-date="Oct 24"
+        data-time="2:00 PM - 4:00 PM"
+        data-location="Lecture Hall B"
+        data-category="Academic"
+        data-host="Ajara Foundation"
+        data-about="Experience a one day of Ai and all it entails"
+        data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuDf7d0KWY1ZAnkjrFF1dPKvEEGbDrPtzLiGDdHrcZlq2_NHj-tQIoLCboHQuVNhcntYDJKafKQIsJwjgiRdn-o8gKUAZk5VAh7CrP4pXEeG6tKgi5YGXB4LVy9o392T_SGVRvwzo5FjmRyL7AH1SbJug3gY1q2bx0d1TjreYvRmXgAPckG82geWSqHQwmnKpokSfnfFi_lOb_SlT87IiVy62azHQZrWkpMf6bH9o6Q5ixcBiDGLhw0e9VlRpyi2-pRIKOGnqYiZ0g"
+>
+
             <div class="relative h-48 w-full overflow-hidden">
-                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDf7d0KWY1ZAnkjrFF1dPKvEEGbDrPtzLiGDdHrcZlq2_NHj-tQIoLCboHQuVNhcntYDJKafKQIsJwjgiRdn-o8gKUAZk5VAh7CrP4pXEeG6tKgi5YGXB4LVy9o392T_SGVRvwzo5FjmRyL7AH1SbJug3gY1q2bx0d1TjreYvRmXgAPckG82geWSqHQwmnKpokSfnfFi_lOb_SlT87IiVy62azHQZrWkpMf6bH9o6Q5ixcBiDGLhw0e9VlRpyi2-pRIKOGnqYiZ0g');"></div>
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDf7d0KWY1ZAnkjrFF1dPKvEEGbDrPtzLiGDdHrcZlq2_NHj-tQIoLCboHQuVNhcntYDJKafKQIsJwjgiRdn-o8gKUAZk5VAh7CrP4pXEeG6tKgi5YGXB4LVy9o392T_SGVRvwzo5FjmRyL7AH1SbJug3gY1q2bx0d1TjreYvRmXgAPckG82geWSqHQwmnKpokSfnfFi_lOb_SlT87IiVy62azHQZrWkpMf6bH9o6Q5ixcBiDGLhw0e9VlRpyi2-pRIKOGnqYiZ0g');" id="ai_seminar_img"></div>
                 <div class="absolute imset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 <div class="absolute top-3 right-3 rounded-full bg-white/20 p-2 backdrop-blur-md transition-colors hover:bg-white/40 cursor-pointer">
                    <i class="fa-regular fa-heart text-white"></i>
@@ -210,7 +231,7 @@
                 </div>
             </div>
             <div class="flex flex-1 flex-col p-4">
-                <div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500">
+                <div class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-500" id="ai_time">
                     <span class="text-xs"><i class="fa-regular fa-clock"></i></span>
                     <span>2:00 PM - 4:00 PM</span>
                 </div>
@@ -235,7 +256,16 @@
             </div>
             
         </article>
-                <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100"data-category="sports" id="sports">
+                <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" id="sports"
+                data-title="Varsity Basketball Game"
+     data-date="Jan 25, 2026"
+     data-time="6:00 PM - 9:00 PM"
+     data-location="Sports Complex"
+     data-category="Sports"
+     data-host="Sports Department"
+     data-about="Cheer for the varsity basketball teams as they face off in an exciting and competitive match."
+     data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuCVN5hlF2GG-VURDayoJzMJAkhuGkey1y0uN7LwOPS7K_3jj1Sm5l3-ZVv7dp7s31BaZQgPtgAMIgmX-4i_dtyAKh2-zUeCx8Mf7SMvWBQmHTD_XYRdgsLu_-ysmgCzvSPJoBwoBpcBc4MOkn0Ucx8BcJLSFbyhEErMuuuGbunPhI4-fw1TsWiqliskHYC7nKCHu6FP6rgEkF8O9KY2Y8dkChOXTUDNEMhVeFzg6sECxywA9pu3P-14KAqCBEAjbw2LSuBQraESQQ">
+>
             <div class="relative h-48 w-full overflow-hidden">
                 <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVN5hlF2GG-VURDayoJzMJAkhuGkey1y0uN7LwOPS7K_3jj1Sm5l3-ZVv7dp7s31BaZQgPtgAMIgmX-4i_dtyAKh2-zUeCx8Mf7SMvWBQmHTD_XYRdgsLu_-ysmgCzvSPJoBwoBpcBc4MOkn0Ucx8BcJLSFbyhEErMuuuGbunPhI4-fw1TsWiqliskHYC7nKCHu6FP6rgEkF8O9KY2Y8dkChOXTUDNEMhVeFzg6sECxywA9pu3P-14KAqCBEAjbw2LSuBQraESQQ');"></div>
                 <div class="absolute imset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -273,7 +303,15 @@
             </div>
             
         </article>
-                <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100"data-category="arts" id="arts">
+                <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" id="arts" data-title="Community Art Workshop"
+     data-date="Jan 27, 2026"
+     data-time="10:00 AM - 1:00 PM"
+     data-location="Faculty of Arts Building"
+     data-category="Arts"
+     data-host="Faculty of Arts"
+     data-about="Join our hands-on workshop to explore community-based art projects, creative techniques, and collaboration."
+     data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuAAalzVlvfhMVHbPKUvCUoS5nOnQpfoca8oneJHXpb0ee2ab5LEBhSrI6yEqdsorNt0Ej61yQ6lwQUersvdVUfMMT1X7g_IAgXWEC3tEZCyaxhyyiQdQP-xZSUIfsiniIptw4nsvFFGEhHXa86xbIDEqM2328eTNkHM9c1BhN23Ic_qhYbfkUg1-e7gejfuUHfce7DEuzrKt1qe3RBwrEBZztN5bVD3lZsJx1BPt_Yd8rKL845kMnnQ1cbxlCEKoS6k1NToh8Ngeg">
+>
             <div class="relative h-48 w-full overflow-hidden">
                 <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAalzVlvfhMVHbPKUvCUoS5nOnQpfoca8oneJHXpb0ee2ab5LEBhSrI6yEqdsorNt0Ej61yQ6lwQUersvdVUfMMT1X7g_IAgXWEC3tEZCyaxhyyiQdQP-xZSUIfsiniIptw4nsvFFGEhHXa86xbIDEqM2328eTNkHM9c1BhN23Ic_qhYbfkUg1-e7gejfuUHfce7DEuzrKt1qe3RBwrEBZztN5bVD3lZsJx1BPt_Yd8rKL845kMnnQ1cbxlCEKoS6k1NToh8Ngeg');"></div>
                 <div class="absolute imset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -350,7 +388,15 @@
             </div>
             
         </article>
-                <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" data-category="academic" id="academics">
+                <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" id="academics"data-title="Cybersecurity Awareness Session"
+     data-date="Feb 1, 2026"
+     data-time="11:00 AM - 1:00 PM"
+     data-location="Lecture Hall A"
+     data-category="Academic"
+     data-host="Cybersecurity Club"
+     data-about="A session to learn about cybersecurity fundamentals, online safety, and ethical hacking tips."
+     data-image="https://via.placeholder.com/400x300.png?text=Cybersecurity+Event">
+>
             <div class="relative h-48 w-full overflow-hidden">
                 <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9v_XVm-Eqw0MMK3iir3Irq3lCpWBJbj3ROZyfsCapXsJ9xdMMTKBa-L9CL1MymznFQQDcV_zEbmyaOwtdoFGw3Q92H4ZRIM30z7M6EtGiFGBXnKpglzYp4r1zFJaG8FHbLxkhly8EXHKX2VpljiObMEgjF-LowrIJuDb-RxXTORl31iFkTPIiEEU4GvC9ir742R8XM_zCRpuwnK7OX7sFCKApo4r16uPaiTbQS-EG72zPiyU2BdDGhkPhGZKtNgdK0MPu4wzSYw');"></div>
                 <div class="absolute imset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -388,7 +434,15 @@
             </div>
             
         </article>
-        <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100"data-category="social" id="social">
+        <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" id="social" data-title="Homecoming Dance 2026"
+        data-date="Feb 1, 2026"
+        data-time="7:00 PM - 12:00 AM"
+        data-location="Student Union"
+        data-category="Social"
+        data-host="Student Union Council"
+        data-about="Join the biggest dance event of the year with live DJ, photo booths, and food trucks. Celebrate with fellow students."
+        data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuARD2kK0Nn0x_i6pFjLp-2h7BJ5jOvWjsE51khgYe073toh3j4upEpntVu8C-zzLeGjr603l9kZCiYvSHmBu6f-kRpm3rkoSHUyT3VEeXJCbfuToeyf2LHE5uQyL-o8AOUJAzz_cArrh1nmkxPZ625FEbBPgEOh37OiUCu13akrH0_JEfwbFM3dlE5YCIrr1XABXZf0KbnFLiCcKDMVsDlf_Jc15D3beTHH5Yqh0QK6BXX_wKbVQLTfdyXMHpbaRxK9drqv0SNH9g">
+
             <div class="relative h-48 w-full overflow-hidden">
                 <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIjpxK950SMHavGqjKJYsfPAFrzKztHOQ3h8iaMiAjt_7d1SsgxaaKAHsSYnht2BXzok94bzK5dmVObro6sGk2PWr_LyFqURisPA6i-DESdYYVl0zxVYlZtjgsV_w980xcONunZuzDc1uzzbgl8zsQGyxLI1HMhslq3CSQBN9_kW_WXO2G_Pon9kIff9HwCGiFkQYuDA0RUoSH5-AgIeYFtcvlnmDlT4EAxjR7waCLIgoRNnLhvOiEAlxrrHcqHKobEeyjuoFcqg');"></div>
                 <div class="absolute imset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -426,7 +480,15 @@
             </div>
             
         </article>
-        <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" data-category="academic" id="academics">
+        <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" id="academics"data-title="Guest Lecture: Quantum Computing"
+        data-date="Feb 5, 2026"
+        data-time="1:00 PM - 3:00 PM"
+        data-location="Lecture Hall A"
+        data-category="Academic"
+        data-host="Department of Computer Science"
+        data-about="An insightful session on the principles and future of quantum computing by leading experts in the field."
+        data-image="https://lh3.googleusercontent.com/example-quantum-computing.jpg">
+
             <div class="relative h-48 w-full overflow-hidden">
                 <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5-B4NRKlPZMCBbjfwDVRKB7Zg5gLcwwXfSMkD55nuCG2_mcYjZ7pZY5QatT_voAw9q1_C6BEpV4y8mi_X55Hw1ZVon5LAY4OA-yWh-iK0prm85ah6gEE7oMNYdXndmHBYBFyPOKyfMH-TAcAi2UIOICvudTh_n3y53NE8VD_910DYc25JO8I9ozxGcyi-j1P8fBt5KvrnATeG6NcRlsDL4OZfL4YYRBZVCikaJsXcqJzGS6tYkprPKDV65QwJuwokCbbys59I-A');"></div>
                 <div class="absolute imset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -465,7 +527,15 @@
             
         </article>
 
-        <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" data-category="academic" id="academics">
+        <article class="event-card group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 border-slate-100" id="academics" data-title="Inter-Hall Soccer Tournament"
+        data-date="Feb 10, 2026"
+        data-time="3:00 PM - 6:00 PM"
+        data-location="Main Soccer Field"
+        data-venue="Behind the sports complex"
+        data-category="Sports"
+        data-host="University Sports Council"
+        data-about="Watch the halls compete for the championship in an exciting inter-hall soccer tournament."
+        data-image="https://lh3.googleusercontent.com/example-soccer.jpg">
             <div class="relative h-48 w-full overflow-hidden">
           <a href="event_details.html" class="cursor-pointer">
                   <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" aria-label="Abstract colorful light waves background representing technology" role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwZkU2Q-pWLMgDfjpEKL54GuLFSpzmWfSpuW6p5lHUsmE9JZ6ZPwCfSEy0enFzIHRRjB1enuVAIh8CoDCja5upwMin6aXois3w96AjwZW_ifMDakKd3fDPwVSCRdY0hn4RC1rQWExx7OOIx9dNBsnCbCZqLtlXowDktyo-I-ZES6rVBsCN0wnTff9oTh5TrxzvCWlfFXIPtMmx3-lg7WQyj-UFcWx2BDadXx31Sb4yiUa8QdEGmigFnNHiJ_64KxhKoWjM_UnlTw');"></div>
@@ -511,81 +581,176 @@
     </main>
     </div>         <!--the whole body-->
     
-    <script>
+  <script>
     const hamburgerBtn = document.getElementById("hamburgerBtn");
     const mobileMenu = document.getElementById("mobileMenu");
     const spans = hamburgerBtn.querySelectorAll("span");
 
     hamburgerBtn.addEventListener("click", () => {
       const isOpen = mobileMenu.classList.toggle("hidden");
-
       hamburgerBtn.setAttribute("aria-expanded", !isOpen);
 
-      // Animate to X
       spans[0].classList.toggle("rotate-45");
       spans[0].classList.toggle("translate-y-3");
-
       spans[1].classList.toggle("opacity-0");
-
       spans[2].classList.toggle("-rotate-45");
       spans[2].classList.toggle("-translate-y-3");
     });
 
+    // Category Filter Functionality
+    const buttons = document.querySelectorAll('.filter-btn');
+    const events = document.querySelectorAll('.event-card');
 
+    function filterCategory(category) {
+        buttons.forEach(btn => {
+            btn.classList.remove('bg-blue-500', 'text-white');
+            btn.classList.add('bg-gray-200', 'text-gray-700');
+            if(btn.getAttribute('data-category') === category) {
+                btn.classList.add('bg-blue-500', 'text-white');
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+            }
+        });
 
-  const buttons = document.querySelectorAll('.filter-btn');
-  const events = document.querySelectorAll('.event-card');
-
-  function filterCategory(category) {
-    // Highlight button
-    buttons.forEach(btn => {
-      btn.classList.remove('bg-blue-500', 'text-white');
-      btn.classList.add('bg-gray-200', 'text-gray-700');
-      if(btn.getAttribute('data-category') === category) {
-        btn.classList.add('bg-blue-500', 'text-white');
-        btn.classList.remove('bg-gray-200', 'text-gray-700');
-      }
-    });
-
-    // Show/hide events
-    events.forEach(event => {
-      if(category === 'all-events' || event.getAttribute('data-category') === category) {
-        event.style.display = 'block';
-      } else {
-        event.style.display = 'none';
-      }
-    });
-  }
-
-  // 1. Run when a filter button is clicked
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      const category = button.getAttribute('data-category');
-      filterCategory(category);
-    });
-  });
-
-  // 2. Run automatically on page load if a hash exists
-//   window.addEventListener('DOMContentLoaded', () => {
-//     const hash = window.location.hash.replace('#', ''); // e.g., "academics"
-//     if(hash) {
-//       filterCategory(hash);
-//     }else{
-//         filterCategory('all-events');
-//     }
-//   });
-
-  document.addEventListener("DOMContentLoaded", function () {
-    const params = new URLSearchParams(window.location.search);
-    const openSection = params.get("open");
-
-    if (openSection === "academic") {
-      const academicBtn = document.getElementById("academic");
-      if (academicBtn) {
-        academicBtn.click();
-      }
+        events.forEach(event => {
+            if(category === 'all-events' || event.getAttribute('data-category') === category) {
+                event.style.display = 'block';
+            } else {
+                event.style.display = 'none';
+            }
+        });
     }
-  });
-</script>
 
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            const category = button.getAttribute('data-category');
+            filterCategory(category);
+        });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const params = new URLSearchParams(window.location.search);
+        const openSection = params.get("open");
+
+        if (openSection === "academic") {
+            const academicBtn = document.getElementById("academic");
+            if (academicBtn) {
+                academicBtn.click();
+            }
+        }
+    });
+
+    // Event card click handler
+    document.querySelectorAll(".event-card").forEach(card => {
+        card.addEventListener("click", () => {
+            const params = new URLSearchParams({
+                title: card.dataset.title,
+                host: card.dataset.host,
+                category: card.dataset.category,
+                date: card.dataset.date,
+                time: card.dataset.time,
+                location: card.dataset.location,
+                venue: card.dataset.venue,
+                about: card.dataset.about,
+                image: card.dataset.image
+            });
+
+            window.location.href = `event_details.html?${params.toString()}`;
+        });
+    });
+
+    // ========== SEARCH FUNCTIONALITY (MULTIPLE INPUTS) ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get ALL search inputs on the page
+        const searchInputs = document.querySelectorAll('input[placeholder*="Search"], input[placeholder*="keywords"], input#search-input');
+        
+        console.log('Found search inputs:', searchInputs.length); // Debug - should show 2
+        
+        // Add event listener to each search input
+        searchInputs.forEach(input => {
+            input.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                const eventCards = document.querySelectorAll('.event-card');
+                let visibleCount = 0;
+
+                // Sync all search inputs
+                searchInputs.forEach(otherInput => {
+                    if (otherInput !== input) {
+                        otherInput.value = e.target.value;
+                    }
+                });
+
+                // Filter event cards
+                eventCards.forEach(card => {
+                    const title = (card.dataset.title || '').toLowerCase();
+                    const category = (card.dataset.category || '').toLowerCase();
+                    const location = (card.dataset.location || '').toLowerCase();
+                    const date = (card.dataset.date || '').toLowerCase();
+                    const cardText = card.textContent.toLowerCase();
+                    
+                    const matches = searchTerm === '' ||
+                                  title.includes(searchTerm) || 
+                                  category.includes(searchTerm) || 
+                                  location.includes(searchTerm) ||
+                                  date.includes(searchTerm) ||
+                                  cardText.includes(searchTerm);
+
+                    if (matches) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                showNoResultsMessage(visibleCount);
+                
+                if (searchTerm !== '') {
+                    buttons.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-white', 'shadow-md', 'shadow-primary/20');
+                        btn.classList.add('bg-slate-100', 'text-slate-600');
+                    });
+                }
+            });
+        });
+
+        function showNoResultsMessage(count) {
+            let noResultsMsg = document.getElementById('no-results-message');
+            
+            if (count === 0) {
+                if (!noResultsMsg) {
+                    noResultsMsg = document.createElement('div');
+                    noResultsMsg.id = 'no-results-message';
+                    noResultsMsg.className = 'col-span-full text-center py-12';
+                    noResultsMsg.innerHTML = `
+                        <div class="text-slate-400">
+                            <i class="fas fa-search text-4xl mb-4"></i>
+                            <p class="text-lg font-semibold text-slate-700 dark:text-slate-300">No events found</p>
+                            <p class="text-sm">Try adjusting your search terms</p>
+                        </div>
+                    `;
+                    document.getElementById('events').appendChild(noResultsMsg);
+                }
+                noResultsMsg.style.display = 'block';
+            } else {
+                if (noResultsMsg) {
+                    noResultsMsg.style.display = 'none';
+                }
+            }
+        }
+
+        // Clear all search inputs when filter is clicked
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                searchInputs.forEach(input => {
+                    input.value = '';
+                });
+                const noResultsMsg = document.getElementById('no-results-message');
+                if (noResultsMsg) {
+                    noResultsMsg.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
 </body>
+</html>

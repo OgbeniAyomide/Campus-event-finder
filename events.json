@@ -1,0 +1,58 @@
+[
+  {
+    "id": "intro-to-ai-seminar",
+    "title": "Intro to AI Seminar",
+    "shortDescription": "An introductory seminar exploring the fundamentals and applications of Artificial Intelligence.",
+    "date": "2026-10-24",
+    "displayDate": "OCT 24",
+    "time": "2:00 PM - 4:00 PM",
+    "location": "Lecture Hall B",
+    "category": "academic",
+    "label": "Popular",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDf7d0KWY1ZAnkjrFF1dPKvEEGbDrPtzLiGDdHrcZlq2_NHj-tQIoLCboHQuVNhcntYDJKafKQIsJwjgiRdn-o8gKUAZk5VAh7CrP4pXEeG6tKgi5YGXB4LVy9o392T_SGVRvwzo5FjmRyL7AH1SbJug3gY1q2bx0d1TjreYvRmXgAPckG82geWSqHQwmnKpokSfnfFi_lOb_SlT87IiVy62azHQZrWkpMf6bH9o6Q5ixcBiDGLhw0e9VlRpyi2-pRIKOGnqYiZ0g",
+    "attending": 142,
+    "featured": false
+  },
+  {
+    "id": "varsity-basketball-game",
+    "title": "Varsity Basketball Game",
+    "shortDescription": "Cheer on the varsity team in an exciting basketball showdown.",
+    "date": "2026-01-25",
+    "displayDate": "JAN 25",
+    "time": "6:00 PM - 9:00 PM",
+    "location": "Sports Complex",
+    "category": "sports",
+    "label": "Sports",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCVN5hlF2GG-VURDayoJzMJAkhuGkey1y0uN7LwOPS7K_3jj1Sm5l3-ZVv7dp7s31BaZQgPtgAMIgmX-4i_dtyAKh2-zUeCx8Mf7SMvWBQmHTD_XYRdgsLu_-ysmgCzvSPJoBwoBpcBc4MOkn0Ucx8BcJLSFbyhEErMuuuGbunPhI4-fw1TsWiqliskHYC7nKCHu6FP6rgEkF8O9KY2Y8dkChOXTUDNEMhVeFzg6sECxywA9pu3P-14KAqCBEAjbw2LSuBQraESQQ",
+    "attending": 89,
+    "featured": false
+  },
+  {
+    "id": "community-art-workshop",
+    "title": "Community Art Workshop",
+    "shortDescription": "A hands-on creative workshop open to all art enthusiasts.",
+    "date": "2026-01-27",
+    "displayDate": "JAN 27",
+    "time": "10:00 AM - 1:00 PM",
+    "location": "Faculty of Arts",
+    "category": "arts",
+    "label": "Arts",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAAalzVlvfhMVHbPKUvCUoS5nOnQpfoca8oneJHXpb0ee2ab5LEBhSrI6yEqdsorNt0Ej61yQ6lwQUersvdVUfMMT1X7g_IAgXWEC3tEZCyaxhyyiQdQP-xZSUIfsiniIptw4nsvFFGEhHXa86xbIDEqM2328eTNkHM9c1BhN23Ic_qhYbfkUg1-e7gejfuUHfce7DEuzrKt1qe3RBwrEBZztN5bVD3lZsJx1BPt_Yd8rKL845kMnnQ1cbxlCEKoS6k1NToh8Ngeg",
+    "attending": 24,
+    "featured": false
+  },
+  {
+    "id": "physics-study-group",
+    "title": "Physics Study Group",
+    "shortDescription": "Collaborative study session for physics students.",
+    "date": "2026-02-12",
+    "displayDate": "FEB 12",
+    "time": "3:30 PM - 5:00 PM",
+    "location": "Library Room 304",
+    "category": "academic",
+    "label": "Academic",
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuA9v_XVm-Eqw0MMK3iir3Irq3lCpWBJbj3ROZyfsCapXsJ9xdMMTKBa-L9CL1MymznFQQDcV_zEbmyaOwtdoFGw3Q92H4ZRIM30z7M6EtGiFGBXnKpglzYp4r1zFJaG8FHbLxkhly8EXHKX2VpljiObMEgjF-LowrIJuDb-RxXTORl31iFkTPIiEEU4GvC9ir742R8XM_zCRpuwnK7OX7sFCKApo4r16uPaiTbQS-EG72zPiyU2BdDGhkPhGZKtNgdK0MPu4wzSYw",
+    "attending": 10,
+    "featured": false
+  }
+]
