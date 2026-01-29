@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 
 <html class="light" lang="en"><head>
@@ -246,4 +247,254 @@
 </div>
 </div>
 </footer>
+=======
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Event - CampusConnect</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1f68f9",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2230",
+                        "border-light": "#e6ebf4",
+                        "border-dark": "#2a3447",
+                        "text-primary-light": "#0d121c",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#47649e",
+                        "text-secondary-dark": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-primary-light dark:text-text-primary-dark min-h-screen flex flex-col">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-border-light dark:border-border-dark bg-card-light/80 dark:bg-card-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-16 items-center justify-between">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-9 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+<span class="text-lg font-bold tracking-tight">CampusConnect</span>
+</div>
+<!-- Nav Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors" href="#">Discover Events</a>
+<a class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors" href="#">My RSVPs</a>
+</div>
+<!-- User Profile -->
+<div class="flex items-center gap-4">
+<button class=" md:flex items-center justify-center size-9 rounded-full text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-9 rounded-full bg-cover bg-center border border-border-light dark:border-border-dark" data-alt="User profile avatar of a student smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDXW_5oL0QRWHIqi7Za7KdXYtq7ie2nXrLvnRVXQz_ToEVLL7nIVavXFAMaL2eD6JIKHKl39wH7opoW9R4Lf5GglUCl1Q5DYciewYj2-LwzHGa6Muou9-ppa-XxPv9yCK4gPstS5SnRckreWKzyNpb2I0SxyPVTPZs6-U-IaX_TcSepe445EeT-gx-YEYJMq0V69P6jmZO8ffMzLqbOUhgukJEIgf87oi3AyZpGzsrBe7TSljje0Uz_0QCxEP3wpq_dD0QUIVgojQ");'></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow py-10 px-4 sm:px-6">
+<div class="max-w-4xl mx-auto">
+<!-- Page Heading -->
+<div class="mb-8">
+<a class="inline-flex items-center gap-2 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-primary mb-4 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+                    Back to Dashboard
+                </a>
+<h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Create New Event</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-lg">Fill in the details below to share your event with the campus community.</p>
+</div>
+<!-- Form Container -->
+<form class="space-y-8 bg-card-light dark:bg-card-dark rounded-xl border border-border-light dark:border-border-dark p-6 md:p-10 shadow-sm">
+<!-- Section 1: Basic Details -->
+<div class="space-y-6">
+<div>
+<h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_square</span>
+                            Event Basics
+                        </h3>
+<!-- Title Input -->
+<div class="mb-6">
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark" for="event-title">Event Title</label>
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-text-secondary-light/70" id="event-title" placeholder="e.g., Annual Tech Symposium 2024" type="text"/>
+</div>
+<!-- Category Chips -->
+<div>
+<label class="block text-sm font-semibold mb-3 text-text-primary-light dark:text-text-primary-dark">Category</label>
+<div class="flex flex-wrap gap-3">
+<!-- Selected State Example -->
+<button class="group flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-white transition-all shadow-md shadow-primary/20" type="button">
+<span class="material-symbols-outlined text-[18px]">celebration</span>
+<span class="text-sm font-medium">Parties</span>
+</button>
+<!-- Unselected States -->
+<button class="group flex items-center gap-2 px-4 py-2 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark hover:border-primary/50 hover:bg-primary/5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">school</span>
+<span class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">Seminars</span>
+</button>
+<button class="group flex items-center gap-2 px-4 py-2 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark hover:border-primary/50 hover:bg-primary/5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">construction</span>
+<span class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">Workshops</span>
+</button>
+<button class="group flex items-center gap-2 px-4 py-2 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark hover:border-primary/50 hover:bg-primary/5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">computer</span>
+<span class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">Tech</span>
+</button>
+<button class="group flex items-center gap-2 px-4 py-2 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark hover:border-primary/50 hover:bg-primary/5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">campaign</span>
+<span class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">Marketing</span>
+</button>
+<button class="group flex items-center gap-2 px-4 py-2 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark hover:border-primary/50 hover:bg-primary/5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">favorite</span>
+<span class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">Health</span>
+</button>
+<button class="group flex items-center gap-2 px-4 py-2 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark hover:border-primary/50 hover:bg-primary/5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">sports_basketball</span>
+<span class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark group-hover:text-primary">Sports</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<hr class="border-border-light dark:border-border-dark"/>
+<!-- Section 2: Date & Location -->
+<div class="space-y-6">
+<h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+                        When &amp; Where
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Date -->
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">Date</label>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-text-primary-light dark:text-text-primary-dark appearance-none" type="date"/>
+<!-- <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">event</span> -->
+</div>
+</div>
+</div>
+<!-- Time Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">Start Time</label>
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none" type="time"/>
+</div>
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">End Time</label>
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none" type="time"/>
+</div>
+</div>
+</div>
+<!-- Location -->
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">Venue / Location</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary-light dark:text-text-secondary-dark material-symbols-outlined">location_on</span>
+<input class="w-full pl-11 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none" placeholder="e.g., Student Center, Room 302" type="text"/>
+</div>
+</div>
+</div>
+<hr class="border-border-light dark:border-border-dark"/>
+<!-- Section 3: Visuals & Description -->
+<div class="space-y-6">
+<h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">image</span>
+                        Details &amp; Media
+                    </h3>
+<!-- Image Upload -->
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">Event Banner</label>
+<div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-dashed border-border-light dark:border-border-dark rounded-xl hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors cursor-pointer group">
+<div class="space-y-2 text-center">
+<div class="mx-auto size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">cloud_upload</span>
+</div>
+<div class="flex text-sm text-text-secondary-light dark:text-text-secondary-dark justify-center">
+<label class="relative cursor-pointer rounded-md font-medium text-primary focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary hover:text-primary/80" for="file-upload">
+<span>Upload a file</span>
+<input class="sr-only" id="file-upload" name="file-upload" type="file"/>
+</label>
+<p class="pl-1">or drag and drop</p>
+</div>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">PNG, JPG, GIF up to 10MB</p>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">Description</label>
+<textarea class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none resize-none placeholder:text-text-secondary-light/70" placeholder="Tell students what your event is about, what to expect, and any requirements..." rows="5"></textarea>
+</div>
+</div>
+<hr class="border-border-light dark:border-border-dark"/>
+<!-- Section 4: Organizer -->
+<div class="space-y-6">
+<h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                        Organizer Info
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">Organizer Name</label>
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none" placeholder="e.g., Computer Science Club" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-semibold mb-2 text-text-primary-light dark:text-text-primary-dark">Contact Email</label>
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none" placeholder="contact@example.edu" type="email"/>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-4">
+<button class="w-full sm:w-auto px-6 py-3 rounded-lg border border-border-light dark:border-border-dark font-medium text-text-secondary-light dark:text-text-secondary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors" type="button">
+                        Cancel
+                    </button>
+<button class="w-full sm:w-auto px-8 py-3 rounded-lg bg-primary text-white font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 hover:-translate-y-0.5 transition-all" type="submit">
+                        Publish Event
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="border-t border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark mt-auto">
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-lg">school</span>
+<span class="text-sm font-medium">CampusConnect © 2024</span>
+</div>
+<div class="flex gap-6">
+<a class="text-sm text-text-secondary-light dark:text-text-secondary-dark hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-sm text-text-secondary-light dark:text-text-secondary-dark hover:text-primary" href="#">Terms of Service</a>
+<a class="text-sm text-text-secondary-light dark:text-text-secondary-dark hover:text-primary" href="#">Support</a>
+</div>
+</div>
+</footer>
+>>>>>>> 9ee020c1ea02c2bb39b1a08a1964c863f1f306a1
 </body></html>
